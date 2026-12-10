@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原文｜狐大津新聞（収録用）</title>
+<link rel="stylesheet" href="common.css">
+<style>
+.wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;padding:28px 40px}
+.doc{background:#fff;border:1px solid #CDD3DD;box-shadow:0 6px 20px rgba(20,30,50,.08);padding:36px 46px;height:900px;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;overflow:hidden}
+.doc .meta{display:flex;justify-content:space-between;gap:20px;font-size:18px;color:#444;font-family:"Hiragino Sans",sans-serif}
+.doc .ty{margin-top:14px}
+.doc h1{text-align:center;font-size:34px;margin:20px 0 18px;line-height:1.4}
+.doc table{width:100%;border-collapse:collapse;font-size:22px;margin:8px 0 18px;font-family:"Hiragino Sans",sans-serif}
+.doc th,.doc td{border:1px solid #888;padding:10px 14px;text-align:right}
+.doc th:first-child,.doc td:first-child{text-align:left}
+.doc h2{font-size:24px;margin:14px 0 8px}
+.doc p{font-size:25px;line-height:1.8;margin-bottom:10px}
+.doc td.hlc{background:#FFF0A8;box-shadow:inset 0 0 0 3px #FFD86B}
+.panel{display:flex;flex-direction:column;gap:18px}
+.pbox{background:#fff;border-radius:20px;padding:22px 26px;box-shadow:0 6px 20px rgba(20,30,50,.08)}
+.pbox h3{font-size:22px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.pbox li{font-size:22px;line-height:1.55;margin:0 0 8px 24px}
+.from{font-size:19px;color:#55607A;line-height:1.6}
+.from a{color:#1F4E8C;font-weight:800}
+/* スマホ */
+html.m-phone .top,html.m-framed .top{height:auto;flex-wrap:wrap;padding:10px 14px;gap:8px}
+html.m-phone .top .t,html.m-framed .top .t{font-size:17px}
+html.m-phone .step,html.m-framed .step{display:none}
+html.m-phone .mock,html.m-framed .mock{font-size:12px;padding:4px 8px}
+html.m-phone .wrap{display:block;padding:12px}
+html.m-phone .doc{height:auto;padding:18px;margin-bottom:12px}
+html.m-phone .doc h1{font-size:22px}
+html.m-phone .doc p{font-size:17px}
+html.m-phone .doc table{font-size:15px}
+html.m-phone .doc th,html.m-phone .doc td{padding:6px 8px}
+html.m-phone .doc .meta{font-size:13px;flex-direction:column;gap:2px}
+html.m-phone .doc h2{font-size:17px}
+html.m-phone .panel{gap:12px}
+html.m-phone .pbox{padding:14px 16px}
+html.m-phone .pbox h3{font-size:15px}
+html.m-phone .pbox li{font-size:16px}
+html.m-phone .from{font-size:14px}
+html.m-phone .btn{font-size:18px;width:100%}
+html.m-phone .lab{font-size:13px;padding:2px 7px}
+html.m-phone .foot{position:static;height:auto;padding:10px 14px;font-size:12px;flex-direction:column;align-items:flex-start;gap:2px}
+</style></head>
+<body>
+<div id="root"></div>
+<script src="data.js"></script><script src="common.js"></script>
+<script>
+(function(){
+  if (APP.mode === 'framed') document.documentElement.className = document.documentElement.className.replace('m-framed','m-pc');
+  var q = new URLSearchParams(location.search), a = APP.article(q.get('id')) || APP.articles()[0], d = a.doc;
+  var tbl = '';
+  if (d.table) {
+    tbl = '<h2>'+d.table.caption+'</h2><table><tr>'+d.table.head.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>'+
+      d.table.rows.map(function(r,ri){return '<tr>'+r.map(function(c,ci){var h=d.table.hlCell&&d.table.hlCell[0]===ri&&d.table.hlCell[1]===ci;return '<td'+(h?' class="hlc"':'')+'>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</table>';
+  }
+  var factTitle = a.kind === 'off' ? '原文で確認できた事実' : (a.kind === 'news' ? '記事に書かれていること（事実の確認はこれから）' : '投稿に書かれていること（未確認）');
+  document.getElementById('root').innerHTML =
+   '<div class="top"><div class="t">原文を確かめる｜'+d.type+'</div><div class="step"><span>① 組み合わせを選ぶ</span><span>② 朝刊を開く</span><span class="on">③ 原文を確かめる</span><span>④ 次に見る項目を決める</span></div><div class="mock">収録用の仮例・仮データ</div></div>'+
+   '<div class="wrap"><div class="doc"><div class="meta"><span>'+d.published+'</span><span>'+d.issuer+'（収録用の仮例）</span></div>'+
+    '<div class="ty">'+APP.kindLab(a)+' '+APP.stateLab(a)+'</div><h1>'+d.title+'</h1>'+tbl+'<h2>'+d.sub+'</h2>'+
+    d.paras.map(function(p){return '<p>'+APP.hl(p)+'</p>';}).join('')+'</div>'+
+   '<div class="panel"><div class="pbox"><div class="from">'+PAPER.title+'の記事「'+a.head+'」から開いた原文<br><a href="'+APP.url(PAGES.paper)+'#'+a.id+'">← 記事に戻る</a></div></div>'+
+    '<div class="pbox"><h3><span class="lab l-ok">'+factTitle+'</span></h3><ul>'+a.facts.map(function(f){return '<li>'+f+'</li>';}).join('')+'</ul></div>'+
+    '<div class="pbox"><h3><span class="lab l-guess">見立て（AIの整理・未確認）</span></h3><ul>'+a.guesses.map(function(f){return '<li>'+f+'</li>';}).join('')+'</ul></div>'+
+    '<a class="btn" id="toN4" href="'+APP.url(PAGES.memo,{id:a.id})+'">点検メモに残す →</a></div></div>'+
+   '<div class="foot"><span><b>収録用の仮例</b>：会社名・数値・記事・投稿はすべて架空です。実在の企業・報道とは関係ありません。</span><span style="margin-left:auto">売買の推奨ではありません</span></div>';
+  if (location.hash === '#reason' && APP.mode === 'phone') { var r = document.getElementById('reason'); if (r) r.scrollIntoView({block:'center'}); }
+})();
+</script>
+</body></html>
