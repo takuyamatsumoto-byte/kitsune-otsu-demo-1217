@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#163150"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="狐大津新聞"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" href="pwa/favicon-32.png" sizes="32x32"><link rel="icon" href="pwa/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="pwa/apple-touch-icon.png"><link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1320x2868.png"><link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1206x2622.png"><link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1290x2796.png"><link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1179x2556.png"><link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1260x2736.png"><link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1170x2532.png"><link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1284x2778.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1125x2436.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1242x2688.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="pwa/splash-828x1792.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="pwa/splash-750x1334.png"><link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1080x2340.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>狐大津新聞</title>
+<link rel="stylesheet" href="common.css?v=20261211-1953">
+<style>
+/* ===== ヘッダー（題字・紙面日付・メニュー） ===== */
+.mast{display:flex;align-items:center;gap:28px;border-bottom:1px solid var(--rule)}
+.title{font-family:var(--min);font-weight:700;color:var(--head);letter-spacing:.08em;line-height:1}
+.mdate{display:flex;flex-direction:column;line-height:1.35}
+.mdate .d{color:var(--text)}
+.mdate .l{color:var(--meta)}
+#menuBtn{margin-left:auto;display:inline-flex;align-items:center;gap:10px;color:var(--head);border:1px solid var(--rule2);border-radius:3px;font-weight:700}
+#menuBtn i{display:inline-block;width:18px;height:12px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;position:relative}
+#menuBtn i::after{content:"";position:absolute;left:0;right:0;top:3px;border-top:2px solid currentColor}
+/* ===== 選択条件（候補・期間）：記事より控えめに ===== */
+.conds{border-bottom:1px solid var(--rule)}
+.ck{color:var(--dim);font-weight:700;white-space:nowrap}
+.ctabs,.ptabs{display:flex;align-items:stretch}
+.ct,.pt{display:flex;flex-direction:column;justify-content:center;color:var(--meta);border-bottom:2px solid transparent;white-space:nowrap;line-height:1.25}
+.ct b,.pt b{font-weight:700}
+.ct small,.pt small{color:var(--dim);font-weight:400}
+.ct:hover,.pt:hover{color:var(--head)}
+.ct.on,.pt.on{color:var(--head);border-bottom-color:var(--acc)}
+.ct.on small,.pt.on small{color:var(--acc2)}
+.pt.zero b{color:var(--dim)}
+.pt.zero.on b{color:var(--head)}
+.basel{color:var(--meta);line-height:1.45}
+.basel b{color:var(--text);font-weight:700}
+.tie{color:var(--dim)}
+/* ===== 記事共通 ===== */
+.kick{color:var(--meta);font-weight:700;letter-spacing:.02em}
+.ameta{color:var(--meta)}
+.ameta .sep{color:var(--rule2);margin:0 .5em}
+.biz{color:var(--text)}
+.biz span,.nextp span,.sech{color:var(--meta);font-weight:700}
+.nextp{color:var(--text)}
+.view{border-top:1px solid var(--rule)}
+[data-open]{cursor:pointer}
+.lead:hover .lead-h,.rel:hover h3{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.empty .eh{font-family:var(--min);color:var(--head);font-weight:700}
+.empty p{color:var(--text)}
+.widen{display:flex;flex-wrap:wrap;gap:12px}
+.fewnote{color:var(--meta)}
+.fewnote a{color:var(--acc2)}
+.fade{animation:fade .18s ease-out}
+@keyframes fade{from{opacity:.35}to{opacity:1}}
+/* ===== メニュー（濃い背景・大きな項目・罫線でグループ分け） ===== */
+.menu{position:fixed;inset:0;z-index:120;display:none}
+.menu.open{display:block}
+.menu .scrim{position:absolute;inset:0;background:rgba(8,8,9,.55)}
+.menu .panel{position:absolute;top:0;right:0;bottom:0;background:var(--menu);border-left:1px solid var(--rule);overflow-y:auto}
+.menu .mhead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.menu .mhead span{font-family:var(--min);color:var(--head);font-weight:700;letter-spacing:.08em}
+#menuClose{color:var(--meta);font-weight:700;border:1px solid var(--rule2);border-radius:3px}
+.menu section{border-bottom:1px solid var(--rule)}
+.menu h4{color:var(--dim);font-weight:700;letter-spacing:.06em}
+.menu .mi{display:flex;align-items:baseline;justify-content:space-between;gap:16px;width:100%;text-align:left;color:var(--head);font-weight:700;border-top:1px solid #26282B}
+.menu section .mi:first-of-type{border-top:none}
+.menu .mi small{color:var(--meta);font-weight:400;white-space:nowrap}
+.menu .mi.on{color:var(--acc2)}
+.menu .pwaslot .pwabtn{color:var(--head);font-weight:700}
+.menu .about p{color:var(--meta);line-height:1.7}
+
+/* ======================= PC（1920×1080の紙面） ======================= */
+.lay-pc .mast{height:86px;padding:0 48px}
+.lay-pc .title{font-size:46px}
+.lay-pc .mdate .d{font-size:18px}.lay-pc .mdate .l{font-size:14px}
+.lay-pc #menuBtn{font-size:17px;padding:9px 18px}
+.lay-pc .conds{height:70px;padding:0 48px;display:flex;align-items:stretch;gap:26px}
+.lay-pc .ck{font-size:14px;align-self:center;margin-right:14px}
+.lay-pc .ct{padding:0 13px}
+.lay-pc .ct b{font-size:19px}.lay-pc .ct small{font-size:13px}
+.lay-pc .pt{padding:0 12px;flex-direction:row;align-items:center;gap:6px}
+.lay-pc .pt b{font-size:18px}.lay-pc .pt small{font-size:14px}
+.lay-pc .basel{margin-left:auto;align-self:center;font-size:14px;text-align:right;white-space:nowrap;overflow:hidden}
+.lay-pc .stage{position:absolute;left:0;right:0;top:157px;bottom:44px}
+.lay-pc #sheet{height:100%}
+.lay-pc .paper{height:100%;display:grid;grid-template-columns:1.6fr 1fr;gap:0;padding:0 48px}
+.lay-pc .leadcol{min-height:0;display:flex}
+.lay-pc .lead{padding:34px 56px 24px 0;display:flex;flex-direction:column;min-height:0;overflow:hidden;flex:1}
+.lay-pc .kick{font-size:16px;margin-bottom:12px}
+.lay-pc .lead-h{font-family:var(--min);font-weight:700;color:var(--head);font-size:54px;line-height:1.3;letter-spacing:.01em}
+.lay-pc .lead .ameta{font-size:17px;margin:16px 0 22px}
+.lay-pc .lede{font-size:25px;line-height:1.75;color:var(--text)}
+.lay-pc .lead .biz{font-size:18px;margin-top:14px}
+.lay-pc .lead .view{margin-top:22px;padding-top:16px}
+.lay-pc .lead .view .sech{font-size:15px;margin-bottom:4px}
+.lay-pc .lead .view p{font-size:21px;line-height:1.7}
+.lay-pc .lead .nextp{font-size:21px;line-height:1.7;margin-top:12px}
+.lay-pc .lead .acts{margin-top:28px;display:flex;align-items:center;gap:16px}
+.lay-pc .side{border-left:1px solid var(--rule);padding:34px 0 20px 44px;min-height:0;overflow:hidden}
+.lay-pc .sideh{font-size:15px;color:var(--dim);font-weight:700;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.lay-pc .rel{padding:20px 0;border-bottom:1px solid var(--rule)}
+.lay-pc .rel .kick{font-size:13px;margin-bottom:6px}
+.lay-pc .rel h3{font-family:var(--min);font-weight:700;color:var(--head);font-size:26px;line-height:1.4}
+.lay-pc .rel .ameta{font-size:14px;margin:8px 0 6px}
+.lay-pc .rel p.sum{font-size:16px;line-height:1.65;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lay-pc .fewnote{font-size:16px;padding-top:18px;line-height:1.7}
+.lay-pc .empty{padding:60px 0;grid-column:1/-1;max-width:1200px}
+.lay-pc .empty .eh{font-size:44px;margin-bottom:18px}
+.lay-pc .empty p{font-size:22px;line-height:1.8;margin-bottom:28px}
+/* PC：記事詳細 */
+.lay-pc .reader{position:absolute;inset:0;background:var(--bg);display:none;padding:0 48px}
+.lay-pc .reader.show{display:grid;grid-template-columns:1.6fr 1fr}
+.lay-pc .rmain{padding:26px 56px 20px 0;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.lay-pc .rtop{display:flex;align-items:center;gap:22px;font-size:16px;color:var(--meta);margin-bottom:16px}
+.lay-pc .rtop button{color:var(--acc2);font-weight:700;font-size:17px}
+.lay-pc .rtop .rnav{margin-left:auto;display:flex;gap:18px}
+.lay-pc .rtop .rnav button{color:var(--meta);font-weight:700}
+.lay-pc .reader h1{font-family:var(--min);font-weight:700;color:var(--head);font-size:48px;line-height:1.32}
+.lay-pc .rmain>.ameta{font-size:17px;margin:14px 0 0;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.lay-pc .rbody .sech{display:block;font-size:15px;margin:16px 0 2px}
+.lay-pc .rbody p{font-size:21px;line-height:1.7}
+.lay-pc .rbody .biz{font-size:18px;margin-top:8px}
+.lay-pc .rbody .nextp{font-size:20px;margin-top:12px}
+.lay-pc .racts{margin-top:26px;padding-top:20px;border-top:1px solid var(--rule);display:flex;align-items:center;gap:20px}
+.lay-pc .racts .meta{font-size:15px;line-height:1.5}
+.lay-pc .rside{border-left:1px solid var(--rule);padding:26px 0 20px 44px;min-height:0;overflow:hidden}
+.lay-pc .menu .panel{width:560px}
+.lay-pc .menu .mhead{height:86px;padding:0 36px}
+.lay-pc .menu .mhead span{font-size:30px}
+.lay-pc #menuClose{font-size:16px;padding:8px 16px}
+.lay-pc .menu section{padding:22px 36px}
+.lay-pc .menu h4{font-size:14px;margin-bottom:6px}
+.lay-pc .menu .mi{font-size:26px;padding:12px 0}
+.lay-pc .menu .mi small{font-size:15px}
+.lay-pc .menu .pwaslot .pwabtn{font-size:26px;padding:12px 0}
+.lay-pc .menu .about p{font-size:15px}
+
+/* ======================= スマホ（一列のニュース一覧） ======================= */
+.lay-m{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.lay-m .mast{padding:calc(12px + env(safe-area-inset-top)) 14px 12px 16px;gap:10px}
+.lay-m .mast>*{white-space:nowrap}
+.lay-m .title{font-size:21px;flex:none}
+.lay-m .mdate{min-width:0;overflow:hidden}.lay-m .mdate .d{font-size:11.5px}.lay-m .mdate .l{font-size:10px;overflow:hidden;text-overflow:ellipsis}
+.lay-m #menuBtn{font-size:12.5px;padding:7px 9px;gap:6px;flex:none}
+.lay-m #menuBtn i{width:15px;height:10px}
+.lay-m #menuBtn i::after{top:2px}
+.lay-m .conds{padding:6px 16px 10px}
+.lay-m .ck{font-size:11px;display:block;margin:6px 0 0}
+.lay-m .ctabs{display:grid;grid-template-columns:repeat(5,1fr)}
+.lay-m .ptabs{display:grid;grid-template-columns:repeat(4,1fr)}
+.lay-m .ctabs .ck,.lay-m .ptabs .ck{grid-column:1/-1}
+.lay-m .ct,.lay-m .pt{align-items:center;text-align:center;padding:7px 0 6px}
+.lay-m .ct b{font-size:13.5px;letter-spacing:-.02em}.lay-m .ct small{display:none}
+.lay-m .pt b{font-size:13.5px}.lay-m .pt small{font-size:11px}
+.lay-m .basel{font-size:11.5px;margin-top:8px}
+.lay-m .basel span{display:block}
+.lay-m .tie{font-size:11.5px;line-height:1.55;margin-top:4px}
+.lay-m .list{padding:0 16px}
+.lay-m .lead,.lay-m .rel{padding:18px 0;border-bottom:1px solid var(--rule)}
+.lay-m .kick{font-size:12px;margin-bottom:6px}
+.lay-m .lead-h{font-size:23px;line-height:1.45;font-weight:700;color:var(--head)}
+.lay-m .rel h3{font-size:18px;line-height:1.5;font-weight:700;color:var(--head)}
+.lay-m .ameta{font-size:12.5px;margin:8px 0}
+.lay-m .ameta .src{display:block}
+.lay-m .ameta .sep{display:none}
+.lay-m .lede{font-size:15.5px;line-height:1.75}
+.lay-m .rel p.sum{font-size:14.5px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lay-m .lead .biz,.lay-m .lead .view,.lay-m .lead .nextp{display:none}
+.lay-m .lead .acts{margin-top:12px;display:flex;gap:10px}
+.lay-m .lead .acts .btn{font-size:15px;padding:10px 14px;flex:1}
+.lay-m .sideh{display:none}
+.lay-m .fewnote{font-size:13px;padding:14px 0;line-height:1.7}
+.lay-m .empty{padding:24px 0}
+.lay-m .empty .eh{font-size:21px;margin-bottom:10px}
+.lay-m .empty p{font-size:14.5px;line-height:1.75;margin-bottom:14px}
+.lay-m .empty .btn{width:100%;font-size:16px}
+.lay-m .mfoot{font-size:12px;color:var(--meta);line-height:1.7;padding:16px}
+.lay-m .mfoot b{color:var(--text)}
+/* スマホ：記事詳細 */
+.lay-m .reader{display:none;padding:0 16px}
+.lay-m .reader.show{display:block}
+.lay-m .rtop{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--meta);padding:12px 0;border-bottom:1px solid var(--rule)}
+.lay-m .rtop button{color:var(--acc2);font-weight:700;font-size:14px}
+.lay-m .rtop .rnav{display:none}
+.lay-m .reader .kick{margin-top:16px}
+.lay-m .reader h1{font-size:24px;line-height:1.45;font-weight:700;color:var(--head)}
+.lay-m .rmain>.ameta{padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.lay-m .rbody .sech{display:block;font-size:12.5px;margin:16px 0 2px}
+.lay-m .rbody p{font-size:16px;line-height:1.8}
+.lay-m .rbody .biz{font-size:14px}
+.lay-m .rbody .nextp{font-size:15.5px;margin-top:10px}
+.lay-m .racts{margin:18px 0 6px;display:flex;flex-direction:column;gap:8px}
+.lay-m .racts .btn{width:100%;font-size:17px;padding:13px}
+.lay-m .racts .meta{font-size:12px;line-height:1.6}
+.lay-m .rside .sideh{display:block;font-size:12.5px;color:var(--dim);font-weight:700;margin-top:22px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.lay-m .mnav{display:flex;justify-content:space-between;padding:14px 0;font-size:14px}
+.lay-m .mnav button{color:var(--meta);font-weight:700}
+.lay-m .menu .panel{width:min(88vw,420px)}
+.lay-m .menu .mhead{padding:calc(14px + env(safe-area-inset-top)) 20px 14px}
+.lay-m .menu .mhead span{font-size:22px}
+.lay-m #menuClose{font-size:13px;padding:6px 12px}
+.lay-m .menu section{padding:14px 20px}
+.lay-m .menu h4{font-size:11.5px;margin-bottom:2px}
+.lay-m .menu .mi{font-size:19px;padding:10px 0}
+.lay-m .menu .mi small{font-size:12px}
+.lay-m .menu .pwaslot .pwabtn{font-size:19px;padding:10px 0}
+.lay-m .menu .about p{font-size:12.5px}
+/* PCでスマホ表示を見せるとき（通知カット用） */
+.m-framed body{background:#2A2B2E}
+.phone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:450px;height:960px;border-radius:56px;background:#0E0F10;padding:14px;border:1px solid #3A3C40}
+.pscr{width:100%;height:100%;border-radius:44px;overflow:hidden;background:var(--bg);position:relative}
+.psb{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;font-size:15px;font-weight:700;color:var(--head)}
+.pscroll{position:absolute;top:44px;left:0;right:0;bottom:0;overflow-y:auto}
+.framecap{position:absolute;left:60px;top:60px;font-size:20px;color:var(--meta);font-weight:700;line-height:1.6}
+/* ===== 初心者UX版：いま見ている条件・条件を変える・空表示・言葉の説明 ===== */
+.cur{display:flex;align-items:center;gap:16px}
+.curtxt{min-width:0;flex:1}
+.curline{color:var(--head);line-height:1.35}
+.curline b{font-weight:700;white-space:nowrap}
+.curline .sep{color:var(--rule2);margin:0 .45em}
+.cursub{color:var(--meta)}
+#condBtn{flex:none;color:var(--head);font-weight:700;border:1px solid var(--acc);border-radius:3px;white-space:nowrap}
+.csheet{position:fixed;inset:0;z-index:130;display:none}
+.csheet.open{display:block}
+.csheet .scrim{position:absolute;inset:0;background:rgba(8,8,9,.6)}
+.spanel{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow-y:auto;background:var(--menu);border-top:1px solid var(--rule2)}
+.shead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.shead span{color:var(--head);font-weight:700}
+#condClose{color:var(--meta);font-weight:700;border:1px solid var(--rule2);border-radius:3px}
+.spanel section{border-bottom:1px solid var(--rule)}
+.spanel h4{color:var(--dim);font-weight:700}
+.srow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid #26282B;color:var(--text)}
+.spanel section .srow:first-of-type{border-top:none}
+.srow b{color:var(--head)}
+.srow .sc{color:var(--meta);white-space:nowrap}
+.srow.on b,.srow.on .sc{color:var(--acc2)}
+.srow.zero .sc{color:var(--dim)}
+.snote{color:var(--meta);line-height:1.6}
+.easy{color:var(--head)}
+.nlab,.sech small{color:var(--meta);font-weight:700}
+.sech small{font-weight:400;margin-left:.8em}
+.gl{color:var(--meta);font-size:.86em}
+.hgl{color:var(--meta)}
+.hgl b{color:var(--text)}
+.terms{color:var(--text)}
+.terms b{color:var(--head)}
+.rbody .note{color:var(--dim)}
+.esub{color:var(--text)}
+.eother{color:var(--meta)}
+.eother a,.eother .tlink{color:var(--acc2);font-weight:700;border-bottom:1px solid rgba(240,205,133,.45)}
+.ameta .co{color:var(--text);font-weight:700}
+/* PC */
+.lay-pc .conds{height:auto;display:block;padding:0 48px}
+.lay-pc .cur{height:62px;border-bottom:1px solid #2A2C2F}
+.lay-pc .cur .ck{font-size:13px;display:block}
+.lay-pc .curline{font-size:22px}
+.lay-pc .cur{gap:28px}
+.lay-pc .curtxt{display:flex;align-items:baseline;gap:24px;flex-wrap:wrap}
+.lay-pc .cur .ck{width:100%;margin-bottom:-6px}
+.lay-pc .cursub{font-size:14px}
+.lay-pc #condBtn{font-size:16px;padding:8px 16px}
+.lay-pc .tabsrow{display:flex;align-items:stretch;gap:26px;height:56px}
+.lay-pc .tabsrow .ck{font-size:13px}
+.lay-pc .stage{top:205px}
+.lay-pc .lead .easy{font-size:26px;line-height:1.7;margin-bottom:14px}
+.lay-pc .lead .lede{font-size:19px;line-height:1.7}
+.lay-pc .lead .lede .nlab{font-size:15px}
+.lay-pc .lead-h{font-size:50px}
+.lay-pc .spanel{left:auto;top:0;width:640px;max-height:none;border-top:none;border-left:1px solid var(--rule)}
+.lay-pc .shead{height:86px;padding:0 36px}.lay-pc .shead span{font-size:26px}
+.lay-pc #condClose{font-size:16px;padding:8px 16px}
+.lay-pc .spanel section{padding:18px 36px}
+.lay-pc .spanel h4{font-size:14px;margin-bottom:4px}
+.lay-pc .srow{font-size:19px;padding:12px 0}.lay-pc .srow .sc{font-size:15px}
+.lay-pc .snote{font-size:14px;padding:12px 36px 0}
+.lay-pc .reader h1{font-size:46px}
+.lay-pc .hgl{font-size:16px;margin-top:10px;line-height:1.6}
+.lay-pc .rbody .easy{font-size:25px;line-height:1.7}
+.lay-pc .racts{margin-top:18px;padding-top:0;border-top:none}
+.lay-pc .rbody.more{margin-top:18px;border-top:1px solid var(--rule);overflow:hidden}
+.lay-pc .rbody.more p{font-size:18px;line-height:1.65}
+.lay-pc .rbody.more .sech{margin:12px 0 2px;font-size:14px}
+.lay-pc .rbody .terms{font-size:16px}
+.lay-pc .rbody .note{font-size:13px;margin-top:8px}
+.lay-pc .empty .eh{font-size:42px}
+.lay-pc .esub{font-size:20px;line-height:1.7;margin-bottom:8px}
+.lay-pc .empty .btn{margin-top:18px;font-size:21px}
+.lay-pc .eother{font-size:17px;margin-top:16px}
+/* スマホ */
+.lay-m .conds{padding:10px 16px 12px}
+.lay-m .cur{gap:10px}
+.lay-m .cur .ck{font-size:10.5px;display:block;margin:0 0 2px}
+.lay-m .curline{font-size:15.5px}
+.lay-m .cursub{font-size:11px;line-height:1.5;margin-top:2px}
+.lay-m #condBtn{font-size:13.5px;padding:9px 12px}
+.lay-m .spanel{border-radius:0}
+.lay-m .shead{padding:14px 18px}.lay-m .shead span{font-size:18px}
+.lay-m #condClose{font-size:13px;padding:6px 12px}
+.lay-m .spanel section{padding:10px 18px}
+.lay-m .spanel h4{font-size:11.5px;margin-bottom:2px}
+.lay-m .srow{font-size:15px;padding:11px 0;flex-wrap:wrap}.lay-m .srow .sc{font-size:12px}
+.lay-m .snote{font-size:11.5px;padding:10px 18px 0}
+.lay-m .spanel{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.lay-m .lead .easy{font-size:15.5px;line-height:1.75}
+.lay-m .rel p.sum{-webkit-line-clamp:2}
+.lay-m .reader h1{margin-top:14px}
+.lay-m .hgl{font-size:12.5px;line-height:1.6;margin-top:8px}
+.lay-m .ameta .co{display:block}
+.lay-m .rbody .easy{font-size:17px;line-height:1.8}
+.lay-m .racts{margin:16px 0 4px}
+.lay-m .rbody.more{border-top:1px solid var(--rule);margin-top:12px}
+.lay-m .rbody .terms{font-size:14px;line-height:1.75}
+.lay-m .rbody .note{font-size:11.5px;margin-top:10px}
+.lay-m .sech small{display:block;margin-left:0;font-size:11px}
+.lay-m .empty .eh{font-size:20px;line-height:1.5}
+.lay-m .esub{font-size:14px;line-height:1.7;margin-bottom:6px}
+.lay-m .empty .btn{width:100%;margin-top:12px;font-size:16px}
+.lay-m .eother{font-size:13.5px;margin-top:12px}
+</style></head>
+<body>
+<div id="root"></div>
+<script src="data.js?v=20261211-1953"></script><script src="common.js?v=20261211-1953"></script><script src="pwa.js?v=20261211-1953"></script>
+<script>
+(function(){
+  var S = APP.sel, W = WATCHLISTS[S.wl], P = PERIODS[S.p], LIST = APP.articles(), MODE = APP.mode, MOB = MODE !== 'pc';
+  var root = document.getElementById('root');
+  function selUrl(wl, p){ var o = { wl: wl, p: p }; if (S.sp) o.sp = '1'; if (!S.fx) o.fx = '0'; return PAGES.paper + '?' + new URLSearchParams(o).toString(); }
+  function idx(id){ for (var i=0;i<LIST.length;i++) if (LIST[i].id===id) return i; return -1; }
+  function dateOf(a){ return a.date.replace(/公表$/,'').trim(); }
+  function n3(a){ return APP.url(PAGES.source,{id:a.id})+'#reason'; }
+  function kick(a){ return '<p class="kick">'+W.name+'｜'+a.company+'（'+a.code+'）</p>'; }
+  function meta(a){ return '<p class="ameta"><span class="src">出典：'+a.src+'</span><span class="sep">｜</span><span class="pub">公表 '+dateOf(a)+'</span></p>'; }
+  function viewHead(a){ return a.whyGuess ? '見立て<span class="guesslab">収録用の整理・未確認</span>' : 'ポイント<span class="guesslab">資料の記載から</span>'; }
+
+  /* ---------- ヘッダーと選択条件 ---------- */
+  function mast(){
+    return '<header class="mast"><a class="title" href="'+selUrl(S.wl,S.p)+'">'+PAPER.title+'</a>'+
+      '<div class="mdate"><span class="d">'+(MOB?'':'2026年')+PAPER.edition+'</span><span class="l">'+PAPER.label+'</span></div>'+
+      '<button type="button" id="menuBtn" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>メニュー</button></header>';
+  }
+  function cnt(wl,p){ return APP.articles(wl,p).length; }
+  function conds(){
+    var cur = '<div class="cur"><div class="curtxt"><span class="ck">収録用ウォッチ候補｜いま見ている条件</span>'+
+      '<p class="curline"><b>'+W.name+'・'+W.company+'</b><span class="sep">｜</span><b>'+P.name+'</b></p>'+
+      '<p class="cursub">'+(LIST.length?'記事'+LIST.length+'本':'登録記事なし')+'｜集計の基準日時 '+PAPER.baseJst+(MOB?'':'｜'+P.name+'＝'+APP.sinceLabel(S.p)+'〜')+'</p></div>'+
+      '<button type="button" id="condBtn" aria-haspopup="dialog" aria-controls="csheet">条件を変える</button></div>';
+    if (MOB) return '<div class="conds">'+cur+'</div>';
+    var c = '<nav class="ctabs" aria-label="ウォッチ候補を選ぶ"><span class="ck">候補</span>'+Object.keys(WATCHLISTS).map(function(k){
+      var w = WATCHLISTS[k], on = k===S.wl;
+      return '<a class="ct'+(on?' on':'')+'" data-wl="'+k+'" href="'+selUrl(k,S.p)+'"'+(on?' aria-current="page"':'')+'><b>'+w.name+'</b><small>'+w.company+'</small></a>'; }).join('')+'</nav>';
+    var p = '<nav class="ptabs" aria-label="期間を選ぶ"><span class="ck">期間</span>'+Object.keys(PERIODS).map(function(k){
+      var on = k===S.p, n = cnt(S.wl,k);
+      return '<a class="pt'+(on?' on':'')+(n?'':' zero')+'" data-p="'+k+'" href="'+selUrl(S.wl,k)+'"'+(on?' aria-current="page"':'')+'><b>'+PERIODS[k].name+'</b><small>'+n+'本</small></a>'; }).join('')+'</nav>';
+    return '<div class="conds">'+cur+'<div class="tabsrow">'+c+p+'</div></div>';
+  }
+  /* 条件を変えるシート：候補は「テーマ／会社」で、選んだ時点で切り替え */
+  function sheet(){
+    return '<div class="csheet" id="csheet" aria-hidden="true"><div class="scrim" data-cclose="1"></div><div class="spanel" role="dialog" aria-label="条件を変える">'+
+      '<div class="shead"><span>条件を変える</span><button type="button" id="condClose">閉じる</button></div>'+
+      '<section><h4>ウォッチ候補（テーマ／会社）</h4>'+Object.keys(WATCHLISTS).map(function(k){
+        var w = WATCHLISTS[k], on = k===S.wl, n = cnt(k,S.p);
+        return '<a class="srow'+(on?' on':'')+'" data-wl="'+k+'" href="'+selUrl(k,S.p)+'"'+(on?' aria-current="true"':'')+'><span class="sn"><b>'+w.name+'</b>／'+w.company+'（'+w.code+'）</span><span class="sc">'+(on?'表示中　':'')+P.name+' '+n+'本</span></a>'; }).join('')+'</section>'+
+      '<section><h4>期間（'+PAPER.baseShort+' 基準・公表日時で絞り込み）</h4>'+Object.keys(PERIODS).map(function(k){
+        var on = k===S.p, n = cnt(S.wl,k);
+        return '<a class="srow'+(on?' on':'')+(n?'':' zero')+'" data-p="'+k+'" href="'+selUrl(S.wl,k)+'"'+(on?' aria-current="true"':'')+'><span class="sn"><b>'+PERIODS[k].name+'</b>　'+APP.sinceLabel(k)+'〜</span><span class="sc">'+(on?'表示中　':'')+n+'本</span></a>'; }).join('')+'</section>'+
+      '<p class="snote">選ぶとすぐに切り替わります。候補はすべて収録用ウォッチ候補で、出演者の保有銘柄ではありません。</p>'+
+      '<p class="snote">'+W.name+'：'+W.tieShort+'</p></div></div>';
+  }
+  function emptyMsg(){
+    var ks = Object.keys(PERIODS), wider = APP.widerWithArticles(S.wl, S.p), next = ks[ks.indexOf(S.p)+1];
+    var skipped = next && wider[0] && wider[0] !== next ? ks.slice(ks.indexOf(S.p)+1, ks.indexOf(wider[0])) : [];
+    return '<div class="empty"><h2 class="eh">'+W.name+'の'+P.name+'に登録記事はありません</h2>'+
+      '<p class="esub">'+W.company+'｜'+APP.sinceLabel(S.p)+'〜'+PAPER.baseShort+'に公表された記事を探しました。'+(P.needTime?'直近24時間には、公表の時刻まで確認できた記事だけを入れています。':'')+'</p>'+
+      (skipped.length ? '<p class="esub">'+skipped.map(function(k){return PERIODS[k].name;}).join('・')+'にも登録記事はありません。</p>' : '')+
+      (wider.length ? '<a class="btn" data-widen="'+wider[0]+'" id="toAlt" href="'+selUrl(S.wl,wider[0])+'">'+PERIODS[wider[0]].name+'の記事を見る（'+cnt(S.wl,wider[0])+'本）</a>'+
+        (wider.length > 1 ? '<p class="eother">ほかの期間：'+wider.slice(1).map(function(k){return '<a data-widen="'+k+'" href="'+selUrl(S.wl,k)+'">'+PERIODS[k].name+'（'+cnt(S.wl,k)+'本）</a>';}).join('　')+'</p>' : '') : '')+
+      '<p class="eother"><button type="button" class="tlink" data-cond="1">候補を変える</button></p></div>';
+  }
+  /* 言葉の説明：最初に出てきた所に短い説明を添える */
+  function gloss(text, a, used){
+    (a.terms||[]).forEach(function(t){
+      if (used[t]) return; var i = text.indexOf(t); if (i < 0) return;
+      used[t] = 1; text = text.slice(0, i + t.length) + '<span class="gl">（' + GLOSSARY[t] + '）</span>' + text.slice(i + t.length);
+    });
+    return text;
+  }
+  function headGloss(a, used){
+    var PRI = ["上方修正","通期","自社株","既存店","MLCC","暗号資産","テスタ","情報通信事業"];
+    var hs = PRI.filter(function(t){ return (a.terms||[]).indexOf(t) >= 0 && a.head.indexOf(t) >= 0 && !used[t]; }).slice(0, 1);
+    hs.forEach(function(t){ used[t] = 1; });
+    return hs.length ? '<p class="hgl">'+hs.map(function(t){ return '<b>'+t+'</b>：'+GLOSSARY[t]; }).join('　')+'</p>' : '';
+  }
+  function relItem(a, tag){
+    return '<article class="rel" data-open="'+a.id+'">'+kick(a)+'<'+tag+'>'+a.head+'</'+tag+'>'+meta(a)+'<p class="sum">'+a.easy+'</p></article>';
+  }
+  function leadItem(m){
+    return '<article class="lead" data-open="'+m.id+'">'+kick(m)+'<h2 class="lead-h">'+m.head+'</h2>'+meta(m)+
+      '<p class="easy">'+m.easy+'</p>'+(MOB?'':'<p class="lede"><span class="nlab">数字で見ると　</span>'+m.lede+'</p><p class="biz"><span>関係する事業　</span>'+m.biz+'</p>')+
+      '<div class="acts"><a class="btn" data-open="'+m.id+'" href="#'+m.id+'">記事を読む</a></div></article>';
+  }
+  function menu(){
+    return '<div class="menu" id="menu" aria-hidden="true"><div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-label="メニュー">'+
+      '<div class="mhead"><span>'+PAPER.title+'</span><button type="button" id="menuClose">閉じる</button></div>'+
+      '<section><h4>紙面</h4><a class="mi on" href="'+selUrl(S.wl,S.p)+'">朝刊<small>'+W.name+'・'+P.name+'</small></a>'+
+        '<a class="mi" href="'+selUrl(DEFAULT_SEL.wl,DEFAULT_SEL.p)+'">本番の初期紙面<small>'+WATCHLISTS[DEFAULT_SEL.wl].name+'・'+PERIODS[DEFAULT_SEL.p].name+'</small></a></section>'+
+      '<section><h4>ウォッチ候補</h4>'+Object.keys(WATCHLISTS).map(function(k){var w=WATCHLISTS[k];return '<a class="mi'+(k===S.wl?' on':'')+'" href="'+selUrl(k,S.p)+'">'+w.name+'<small>'+w.company+'</small></a>';}).join('')+'</section>'+
+      '<section><h4>端末・撮影</h4><div class="pwaslot" id="pwaSlot"></div><button type="button" class="mi" id="fx">切り替えの動き<small>'+(S.fx?'オン':'オフ')+'</small></button></section>'+
+      '<section class="about"><h4>この紙面について</h4><p>'+PAPER.label+'です。実在企業の公表資料をもとに、見出しと要約を収録用に書き起こしました。候補はすべて収録用ウォッチ候補で、出演者の保有銘柄ではありません。出典の確認日：'+PAPER.checked+'。売買の推奨ではありません。</p></section>'+
+      '</div></div>';
+  }
+  var noteTxt = '<b>'+PAPER.label+'</b>　実在企業の公表資料をもとに要約（出典の確認日 '+PAPER.checked+'）。紙面の日付は収録用、公表日時は記事ごとに表示。売買の推奨ではありません。';
+
+  /* ---------- 朝刊 ---------- */
+  function fewNote(){
+    var alt = Object.keys(PERIODS).filter(function(k){ return APP.articles(S.wl,k).length > LIST.length; })[0];
+    return '<p class="fewnote">この期間の記事は'+LIST.length+'本です。'+(alt?'期間を<a href="'+selUrl(S.wl,alt)+'">'+PERIODS[alt].name+'</a>にすると記事が増えます（自動では広げません）。':'')+'</p>';
+  }
+  function paper(){
+    var m = LIST[0];
+    if (!m) return MOB ? '<div class="list">'+emptyMsg()+'</div>' : '<main class="paper">'+emptyMsg()+'</main>';
+    if (MOB) return '<div class="list" id="mlist">'+leadItem(m)+LIST.slice(1).map(function(a){return relItem(a,'h3');}).join('')+
+      (LIST.length < 3 ? fewNote() : '')+'</div>';
+    var rel = LIST.slice(1, 4);
+    return '<main class="paper"><div class="leadcol">'+leadItem(m)+'</div><aside class="side"><h3 class="sideh">この条件のほかの記事　'+rel.length+'本</h3>'+
+      rel.map(function(a){return relItem(a,'h3');}).join('')+(rel.length < 2 ? fewNote() : '')+'</aside></main>';
+  }
+  /* ---------- 記事詳細：見出し → 出典・公表日時 → 要点 → 原文を確認 → 関連記事 ---------- */
+  function reader(a){
+    var i = idx(a.id), others = LIST.filter(function(x){ return x.id !== a.id; }), used = {};
+    var hg = headGloss(a, used), easy = gloss(a.easy, a, used), lede = gloss(a.lede, a, used);
+    var rest = (a.terms||[]).filter(function(t){ return !used[t]; });
+    return '<div class="rmain"><div class="rtop"><button type="button" data-go="">← 朝刊（'+W.name+'・'+P.name+'）</button><span>記事 '+(i+1)+' / '+LIST.length+'</span>'+
+        '<span class="rnav"><button type="button" data-step="-1">前の記事</button><button type="button" data-step="1">次の記事</button></span></div>'+
+      '<h1>'+a.head+'</h1>'+hg+
+      '<p class="ameta"><span class="co">'+a.company+'（'+a.code+'）</span><span class="sep">｜</span><span class="src">出典：'+a.src+'</span><span class="sep">｜</span><span class="pub">公表 '+dateOf(a)+'</span></p>'+
+      '<div class="rbody"><span class="sech">何が起きたか</span><p class="easy">'+easy+'</p></div>'+
+      '<div class="racts"><a class="btn" id="toN3" href="'+n3(a)+'">原文を確認</a><span class="meta">資料名と、PDFの何枚目・どの表を見るかを確認できます<br>見るところ：'+a.loc+'</span></div>'+
+      '<div class="rbody more"><span class="sech">数字で見ると<small>いつの・何の・何と比べた数字か</small></span><p>'+lede+'</p>'+
+        '<p class="biz"><span>関係する事業　</span>'+a.biz+'</p>'+
+        '<span class="sech">'+viewHead(a)+'</span><p>'+a.why+'</p>'+
+        '<p class="nextp"><span>次に見るところ　</span>'+a.next+'</p>'+
+        (rest.length ? '<span class="sech">言葉の説明</span><p class="terms">'+rest.map(function(t){return '<b>'+t+'</b>：'+GLOSSARY[t];}).join('<br>')+'</p>' : '')+
+        '<p class="note">'+PAPER.label+'。数字と引用は公式資料で確認済み、「見立て」は収録用の整理です。</p></div></div>'+
+      '<aside class="rside"><h3 class="sideh">関連記事（同じ条件）</h3>'+(others.length ? others.map(function(x){return relItem(x,'h3');}).join('') : '<p class="fewnote">この条件の記事はこの1本です。</p>')+
+      (MOB ? '<div class="mnav"><button type="button" data-step="-1">‹ 前の記事</button><button type="button" data-step="1">次の記事 ›</button></div>' : '')+'</aside>';
+  }
+
+  /* ---------- 組み立て ---------- */
+  var body = mast() + conds() + '<div class="stage" id="stage"><div id="sheet">'+paper()+'</div><section class="reader" id="reader"></section></div>' +
+    (MOB ? '<div class="mfoot">'+noteTxt+'</div>' : '<div class="foot"><span>'+noteTxt+'</span></div>') + menu() + sheet();
+  if (MODE === 'framed') {
+    root.innerHTML = '<div class="framecap">スマホ表示<br><span style="font-size:17px">（PCで見せる収録用の再現）</span></div>'+
+      '<div class="phone"><div class="pscr"><div class="psb"><span>7:01</span><span>100%</span></div><div class="pscroll lay-m" id="scroller">'+body+'</div></div></div>';
+  } else { root.className = MOB ? 'lay-m' : 'lay-pc'; root.innerHTML = body; }
+
+  /* ---------- 表示の切り替え（ハッシュ #記事ID） ---------- */
+  var current = '';
+  function anim(el){ el.classList.remove('fade'); if (!S.fx) return; void el.offsetWidth; el.classList.add('fade'); }
+  document.addEventListener('animationend', function(e){ e.target.classList.remove('fade'); });
+  function show(id, animate){
+    var a = id ? APP.article(id) : null; if (a && idx(id) < 0) a = null;
+    current = a ? a.id : '';
+    var rd = document.getElementById('reader'), sheet = document.getElementById('sheet');
+    if (a) { rd.innerHTML = reader(a); rd.classList.add('show'); if (MOB) sheet.style.display = 'none'; }
+    else { rd.classList.remove('show'); rd.innerHTML = ''; sheet.style.display = ''; }
+    if (MOB) { document.querySelector('.conds').style.display = a ? 'none' : ''; var sc = document.getElementById('scroller'); if (sc) sc.scrollTop = 0; scrollTo(0,0); }
+    if (animate) anim(a ? rd : sheet);
+  }
+  function go(id){ if (('#'+id) === location.hash || (!id && !location.hash)) { show(id, true); return; } location.hash = id; }
+  addEventListener('hashchange', function(){ show(location.hash.slice(1), true); });
+  function openSheet(on){ var m = document.getElementById('csheet'); m.classList.toggle('open', on); m.setAttribute('aria-hidden', on ? 'false' : 'true'); document.getElementById('condBtn').setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) document.getElementById('condClose').focus(); }
+  function openMenu(on){ var m = document.getElementById('menu'); m.classList.toggle('open', on); m.setAttribute('aria-hidden', on ? 'false' : 'true'); document.getElementById('menuBtn').setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) document.getElementById('menuClose').focus(); }
+  document.addEventListener('click', function(e){
+    if (e.target.closest('#menuBtn')) return openMenu(true);
+    if (e.target.closest('#condBtn') || e.target.closest('[data-cond]')) return openSheet(true);
+    if (e.target.closest('#condClose') || e.target.closest('[data-cclose]')) return openSheet(false);
+    if (e.target.closest('#menuClose') || e.target.closest('[data-close]')) return openMenu(false);
+    var fx = e.target.closest('#fx'); if (fx) { S.fx = !S.fx; fx.querySelector('small').textContent = S.fx ? 'オン' : 'オフ'; return; }
+    if (e.target.closest('[data-n3]') || e.target.closest('a[href]:not([data-open])')) return;   // 通常のリンクはそのまま
+    var t = e.target.closest('[data-open],[data-go],[data-step]'); if (!t) return;
+    e.preventDefault();
+    if (t.hasAttribute('data-open')) return go(t.getAttribute('data-open'));
+    if (t.hasAttribute('data-go')) return go(t.getAttribute('data-go'));
+    if (!LIST.length) return;
+    var i = idx(current) + (+t.getAttribute('data-step'));
+    if (current === '') i = (+t.getAttribute('data-step')) > 0 ? 0 : LIST.length - 1;
+    i = (i + LIST.length) % LIST.length; go(LIST[i].id);
+  });
+  addEventListener('keydown', function(e){
+    if (e.isComposing) return;
+    if (e.key === 'Escape') { if (document.getElementById('csheet').classList.contains('open')) return openSheet(false); if (document.getElementById('menu').classList.contains('open')) return openMenu(false); if (!MOB) go(''); }
+    if (MOB) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var b = document.querySelector('#reader.show [data-step="'+(e.key==='ArrowRight'?1:-1)+'"]'); if (b) b.click(); else if (LIST.length) go(LIST[e.key==='ArrowRight'?0:LIST.length-1].id); }
+  });
+  show(location.hash.slice(1), false);
+})();
+</script>
+</body></html>
