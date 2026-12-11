@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#163150"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="狐大津新聞"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" href="pwa/favicon-32.png" sizes="32x32"><link rel="icon" href="pwa/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="pwa/apple-touch-icon.png"><link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1320x2868.png"><link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1206x2622.png"><link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1290x2796.png"><link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1179x2556.png"><link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1260x2736.png"><link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1170x2532.png"><link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1284x2778.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1125x2436.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1242x2688.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="pwa/splash-828x1792.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="pwa/splash-750x1334.png"><link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1080x2340.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>狐大津新聞</title>
+<link rel="stylesheet" href="common.css?v=20261211-1750">
+<style>
+/* ===== PC：紙面 ===== */
+.opbar{height:70px;background:#163150;color:#fff;display:flex;align-items:center;gap:14px;padding:0 30px}
+.opbar .nm{font-size:22px;font-weight:800;letter-spacing:.06em;margin-right:8px}
+.tabs{display:flex;gap:6px;background:#0E2440;border-radius:10px;padding:5px}
+.tabs button{font-size:18px;font-weight:800;color:#C9D5E6;padding:8px 16px;border-radius:7px}
+.tabs button.on{background:#fff;color:#163150}
+.arw{font-size:20px;font-weight:800;padding:8px 16px;border-radius:8px;background:#fff;color:#163150}
+.hint{font-size:18px;color:#FFD86B;font-weight:700;margin-left:8px}
+.fxbtn{font-size:17px;font-weight:700;color:#C9D5E6;border:1.5px solid #5A7090;border-radius:8px;padding:7px 12px;margin-left:auto}
+.stage{position:absolute;left:30px;right:30px;top:84px;bottom:58px;perspective:2400px}
+.sheet{position:absolute;inset:0;background:#FCFBF7;border:1px solid #CFCAB9;box-shadow:0 10px 30px rgba(20,30,50,.12);padding:16px 26px 18px;display:flex;flex-direction:column;color:#1B1B1B}
+.folio{display:flex;align-items:center;gap:26px;font-size:17px;border-bottom:1px solid #555;padding-bottom:6px;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+.folio .pg{font-size:22px;font-weight:800}
+.folio .r{margin-left:auto}
+.grid{flex:1;display:grid;grid-template-columns:1fr 300px;gap:22px;margin-top:12px;min-height:0}
+.left{display:grid;grid-template-rows:1.55fr 1fr;gap:0;min-height:0}
+.main{display:grid;grid-template-columns:230px 1fr;gap:26px;border-bottom:2px solid #333;padding-bottom:16px;min-height:0;cursor:pointer}
+.vhead{writing-mode:vertical-rl;text-orientation:upright;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;font-size:72px;line-height:1.12;letter-spacing:.04em;border-right:1px solid #999;padding-right:18px;white-space:pre-line;justify-self:start;max-height:100%}
+.mbody{display:flex;flex-direction:column;gap:12px;min-width:0}
+.kick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:18px;color:#555}
+.mh{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;font-size:48px;line-height:1.3}
+.main:hover .mh,.rel:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.lede{font-size:27px;line-height:1.65}
+.why{background:#FFF7D6;border-left:8px solid #E0A800;padding:14px 20px;font-size:29px;line-height:1.55}
+.why b.k{display:block;font-size:19px;color:#8A6500;margin-bottom:2px}
+.srcrow{display:flex;align-items:center;gap:14px;font-size:19px;color:#333;margin-top:auto;flex-wrap:wrap}
+.readbtn{font-size:21px;font-weight:800;padding:11px 20px;border-radius:10px;background:#1F3A5F;color:#fff;margin-left:auto;white-space:nowrap}
+.rels{display:grid;gap:0;padding-top:14px;min-height:0}
+.rel{padding:0 22px;border-left:1px solid #999;display:flex;flex-direction:column;gap:9px;cursor:pointer;min-width:0}
+.rel:first-child{border-left:none;padding-left:0}
+.rel h3{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;font-size:30px;line-height:1.35}
+.rel p{font-size:19px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rel .s{font-size:16px;color:#444;margin-top:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rel .go{font-size:18px;font-weight:800;color:#1F3A5F;border:2px solid #1F3A5F;border-radius:8px;padding:5px 12px;margin-left:auto;white-space:nowrap}
+.fewnote{border:2px dashed #B9B2A0;border-radius:12px;padding:16px;font-size:19px;line-height:1.6;color:#555;align-self:start;margin-left:22px}
+.mast{border:1px solid #333;display:flex;flex-direction:column;align-items:center;padding:12px 14px;gap:10px;min-height:0;overflow:hidden}
+.title{writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;font-size:64px;letter-spacing:.06em;line-height:1;border:5px double #222;padding:12px 10px;background:#fff}
+.mdate{text-align:center;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;border-top:1px solid #333;border-bottom:1px solid #333;padding:8px 0;width:100%}
+.mdate b{display:block;font-size:30px}
+.mdate span{font-size:20px}
+.mine{font-size:17px;line-height:1.55;width:100%}
+.mine .k{font-size:15px;color:#666;font-weight:700}
+.mine .v{font-size:19px;font-weight:800;color:#1F3A5F;margin-bottom:4px}
+/* ===== PC：記事の個別表示 ===== */
+.reader{position:absolute;inset:0;background:#FCFBF7;border:1px solid #CFCAB9;box-shadow:0 10px 30px rgba(20,30,50,.15);padding:30px 44px;display:none;color:#1B1B1B}
+.reader.show{display:block}
+.rgrid{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;height:100%}
+.rmain{display:flex;flex-direction:column;gap:26px;min-height:0}
+.rmain h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;font-size:62px;line-height:1.3;border-bottom:2px solid #333;padding-bottom:16px}
+.sec .k{font-size:21px;font-weight:800;color:#55607A;margin-bottom:4px;font-family:"Hiragino Sans",sans-serif}
+.sec .v{font-size:32px;line-height:1.6}
+.sec.why2{background:#FFF7D6;border-left:8px solid #E0A800;padding:14px 20px}
+.sec.why2 .k{color:#8A6500}
+.rside{display:flex;flex-direction:column;gap:18px}
+.srcbox{border:1px solid #999;background:#fff;padding:22px 24px;display:flex;flex-direction:column;gap:12px;font-size:24px;line-height:1.5}
+.srcbox .k{font-size:17px;font-weight:800;color:#55607A}
+.srcbox .lab{align-self:flex-start}
+.big{font-size:26px;padding:18px 24px}
+.turn{animation:turn .32s ease-out}
+@keyframes turn{from{transform:rotateY(-12deg) translateX(30px);opacity:.25;transform-origin:left center}to{transform:none;opacity:1}}
+/* ===== スマホ ===== */
+.m-framed body{background:#E7EAF0}
+.phone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:450px;height:960px;border-radius:64px;background:#15181E;padding:15px;box-shadow:0 20px 50px rgba(20,30,50,.3)}
+.pscr{width:100%;height:100%;border-radius:50px;overflow:hidden;background:#FCFBF7;position:relative}
+.psb{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;font-size:16px;font-weight:700;color:#111;background:#FCFBF7}
+.pscroll{position:absolute;top:46px;left:0;right:0;bottom:0;overflow-y:auto}
+.m-phone .pscroll{position:static}
+.mobile{padding:10px 16px 40px;color:#1B1B1B;perspective:1600px}
+.mmast{text-align:center;border-bottom:4px double #222;padding-bottom:8px}
+.mmast .t{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;font-size:40px;letter-spacing:.08em}
+.mmast .d{font-size:15px;display:flex;justify-content:center;gap:8px;align-items:center;margin-top:4px}
+.mchips{font-size:14px;color:#333;margin:10px 0;line-height:1.6;text-align:center}
+.mchips b{color:#1F3A5F}
+.mcard{border-bottom:1px solid #999;padding:14px 2px;cursor:pointer}
+.mcard .kick .lab,.mreader .lab{font-size:13px;padding:2px 7px;border-width:1.5px}
+.mcard h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;font-size:22px;line-height:1.4;margin:6px 0}
+.mcard.main1 h2{font-size:28px}
+.mcard p{font-size:16px;line-height:1.6;color:#222}
+.mcard .why{font-size:16px;padding:8px 12px;border-left-width:5px;margin-top:8px}
+.mcard .why b.k{font-size:13px}
+.mcard .tap{font-size:15px;font-weight:800;color:#1F3A5F;margin-top:8px;text-align:right}
+.mcard .kick{font-size:13px;gap:6px}
+.mreader{display:none}
+.mreader.show{display:block}
+.mtop{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:800;color:#1F3A5F;padding:4px 0 10px;border-bottom:1px solid #999}
+.mreader h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;font-size:28px;line-height:1.4;margin:12px 0}
+.mreader .sec{margin-bottom:14px}
+.mreader .sec .k{font-size:14px}
+.mreader .sec.why2{padding:10px 12px;border-left-width:5px}
+.mreader .sec .v{font-size:18px;line-height:1.65}
+.mreader .srcbox{font-size:16px;padding:14px;margin-bottom:14px}
+.mreader .srcbox .k{font-size:13px}
+.mreader .btn{width:100%;font-size:19px;padding:15px}
+.mnav{display:flex;gap:10px;margin-top:14px}
+.mnav button{flex:1;font-size:16px;font-weight:800;border:2px solid #1F3A5F;border-radius:10px;padding:11px;color:#1F3A5F}
+.mfoot{font-size:12px;color:#666;line-height:1.5;margin-top:16px;border-top:1px solid #ccc;padding-top:8px}
+.framecap{position:absolute;left:60px;top:60px;font-size:22px;color:#55607A;font-weight:700;line-height:1.6}
+.why b.k .lab,.sec .k .lab{font-size:15px;padding:1px 8px;vertical-align:2px;margin-left:6px}
+.sec.nx{border-left:8px solid #1F6F5C;background:#EEF7F3;padding:14px 20px}
+.sec.nx .k{color:#1F6F5C}
+.srcbox .sn{font-weight:800}
+.srcbox b{font-size:16px;color:#55607A}
+.srcbox .ext{font-size:20px;font-weight:800;color:#1F4E8C;text-decoration:underline;text-underline-offset:4px;word-break:break-all}
+.srcbox .chk{font-size:16px;color:#55607A}
+.btn.big small{font-size:16px;font-weight:700;margin-left:4px}
+.swbox{margin-top:10px;border-top:1px solid #999;padding-top:8px}
+.swk{font-size:14px;color:#666;font-weight:700;margin:6px 0 4px}
+.swr{display:flex;flex-wrap:wrap;gap:6px}
+.sw{font-size:15px;font-weight:800;color:#1F3A5F;border:2px solid #9AA8BD;border-radius:8px;padding:4px 8px;background:#fff}
+.sw.on{background:#1F3A5F;color:#fff;border-color:#1F3A5F}
+.sw small{font-size:12px;margin-left:4px;font-weight:700}
+.empty{border:3px dashed #B9B2A0;border-radius:16px;padding:40px;margin:30px 0;display:flex;flex-direction:column;gap:22px;align-items:flex-start;background:#fff}
+.empty .eh{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:40px;font-weight:800}
+.empty p{font-size:26px;line-height:1.7}
+.mswbox{background:#fff;border:1px solid #ccc;border-radius:10px;padding:6px 10px 10px;margin-bottom:6px}
+.mswbox .sw{font-size:14px;padding:6px 9px}
+.mobile .empty{padding:18px;margin:12px 0;gap:12px}
+.mobile .empty .eh{font-size:22px}
+.mobile .empty p{font-size:15px}
+.mobile .empty .btn{width:100%;font-size:17px}
+.mreader .sec.nx{padding:10px 12px;border-left-width:5px}
+.mreader .srcbox{gap:8px}
+.mreader .srcbox b{font-size:12px}
+.mreader .srcbox .ext{font-size:15px}
+.mreader .srcbox .chk{font-size:12px}
+.fewnote a{color:#1F4E8C}
+.foot span:first-child{font-size:15px;line-height:1.35}
+/* 実在ニュース版：文字量に合わせた調整 */
+.nxt{background:#EEF7F3;border-left:8px solid #1F6F5C;padding:10px 18px;font-size:23px;line-height:1.5}
+.nxt b.k{display:block;font-size:19px;color:#1F6F5C;margin-bottom:2px}
+.left{grid-template-rows:1.85fr 1fr}
+.vhead{font-size:60px}
+.main{grid-template-columns:200px 1fr;gap:22px}
+.mbody{gap:10px}
+.mh{font-size:40px;line-height:1.28}
+.lede{font-size:23px;line-height:1.6}
+.why{font-size:23px;line-height:1.5;padding:10px 18px}
+.rel h3{font-size:26px}
+.rel p{font-size:18px;-webkit-line-clamp:3}
+.title{font-size:48px;padding:10px 8px}
+.mdate{padding:6px 0}.mdate b{font-size:26px}.mdate span{font-size:17px}
+.mast{gap:8px;padding:10px 12px}
+.mine{font-size:15px;line-height:1.45}
+.mine .k{font-size:13px}.mine .v{font-size:17px;margin-bottom:2px}
+.rmain{gap:18px}
+.rmain h1{font-size:50px;padding-bottom:12px}
+.sec .v{font-size:27px;line-height:1.55}
+.sec .k{font-size:19px}
+.srcbox{font-size:20px;padding:18px 20px;gap:8px}
+/* ===== 3業界版：上部の業界タブ ===== */
+.opbar{gap:12px;padding:0 24px}
+.itabs{display:flex;align-items:center;gap:6px;background:#0E2440;border-radius:12px;padding:5px 6px}
+.itk{font-size:15px;font-weight:800;color:#FFD86B;padding:0 6px 0 4px}
+.it{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:150px;height:52px;border-radius:9px;color:#C9D5E6;border:2px solid transparent;line-height:1.15}
+.it b{font-size:21px}
+.it small{font-size:13px;font-weight:700;opacity:.85}
+.it:hover{border-color:#5A7090}
+.it.on{background:#FFD86B;color:#1A2233;border-color:#FFD86B;box-shadow:0 0 0 3px rgba(255,216,107,.35)}
+.it.on small{opacity:1}
+.opbar .tabs button{font-size:17px;padding:8px 13px}
+.mitabs{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:5px;align-items:stretch;margin:6px 0 2px;position:sticky;top:0;z-index:5;background:#FCFBF7;padding:6px 0}
+.mitabs .itk{color:#1F3A5F;font-size:12px;writing-mode:vertical-rl;text-align:center;padding:0}
+.mitabs .it{min-width:0;height:54px;background:#fff;color:#1F3A5F;border:2px solid #9AA8BD;border-radius:10px}
+.mitabs .it b{font-size:16px}
+.mitabs .it small{font-size:11px}
+.mitabs .it.on{background:#1F3A5F;color:#fff;border-color:#1F3A5F;box-shadow:none}
+.mmast{padding-bottom:6px}.mmast .t{font-size:34px}
+html.m-phone .mitabs{background:#EEF1F6}
+/* ===== PWA版：上部2段（ウォッチ候補5つ／期間4つ＋基準日時） ===== */
+.opbar{height:124px;flex-direction:column;align-items:stretch;justify-content:center;gap:6px;padding:6px 24px}
+.opbar .row1,.opbar .row2{display:flex;align-items:center;gap:10px}
+.opbar .row1 .wlab{margin-left:auto;background:#5B3FA8}
+.opbar .row1 .mock{margin-left:0}
+.opbar .row1 .wlab{margin-left:auto}
+.stage{top:136px}
+.it{min-width:170px;height:50px}
+.ptabs{display:flex;align-items:center;gap:5px;background:#0E2440;border-radius:10px;padding:4px 6px}
+.ptk{font-size:15px;font-weight:800;color:#FFD86B;padding:0 6px 0 4px}
+.pt{display:flex;align-items:baseline;gap:6px;padding:7px 12px;border-radius:8px;color:#C9D5E6;border:2px solid transparent;white-space:nowrap}
+.pt b{font-size:18px}.pt small{font-size:13px;font-weight:700}
+.pt.zero{opacity:.7}
+.pt.on{background:#fff;color:#163150;border-color:#fff;opacity:1}
+.basel{font-size:15px;color:#E6ECF5;white-space:nowrap}
+.basel b{color:#FFD86B;margin-right:4px}
+.basel span{color:#AFC0D8}
+.opbar .row2 .tabs{margin-left:auto}
+.opbar .row2 .fxbtn{margin-left:0}
+.widen{display:flex;flex-wrap:wrap;gap:14px}
+.mine .v.tie{font-size:14px;font-weight:700;line-height:1.45;color:#333}
+.foot .pwaslot{margin-left:auto}
+.mitabs{grid-template-columns:auto repeat(5,1fr);gap:4px}
+.mitabs .it{height:50px;padding:0 1px}
+.mitabs .it b{font-size:13px;letter-spacing:-.02em}
+.mitabs .it small{font-size:10px}
+.mptabs{display:grid;grid-template-columns:auto repeat(4,1fr);gap:4px;margin:2px 0 4px}
+.mptabs .ptk{color:#1F3A5F;font-size:12px;writing-mode:vertical-rl;padding:0;text-align:center}
+.mptabs .pt{flex-direction:column;align-items:center;gap:0;padding:5px 2px;background:#fff;color:#1F3A5F;border:2px solid #9AA8BD;border-radius:9px}
+.mptabs .pt b{font-size:14px}.mptabs .pt small{font-size:11px}
+.mptabs .pt.on{background:#FFD86B;color:#1A2233;border-color:#E0A800}
+.mbasel{font-size:12px;line-height:1.5;color:#333;text-align:center;margin-bottom:4px}
+.mbasel b{color:#1F3A5F}
+.mbasel span{display:block;color:#555}
+.mwlab{font-size:12px;color:#444;line-height:1.5;margin:4px 0 2px}
+.mwlab .lab{font-size:11px;padding:1px 6px}
+.mobile .widen{flex-direction:column;gap:8px}
+.bizl{font-size:19px;line-height:1.45;color:#333}
+.bizl b{display:inline-block;font-size:15px;color:#fff;background:#55607A;border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:1px}
+.sec.bz .v{font-size:22px;line-height:1.45;color:#333}
+.mreader .sec.bz .v{font-size:15px}
+.opbar .tabs button{white-space:nowrap;font-size:16px;padding:7px 11px}
+.opbar .row2 .fxbtn{font-size:15px;padding:6px 10px;white-space:nowrap}
+.opbar .arw{padding:6px 14px}
+.mh{font-size:36px;line-height:1.25}
+.lede{font-size:21px;line-height:1.55}
+.why{font-size:21px;line-height:1.45;padding:8px 16px}
+.nxt{font-size:21px;line-height:1.45;padding:8px 16px}
+.why b.k,.nxt b.k{font-size:17px}
+.bizl{font-size:17px}
+.left{grid-template-rows:1.72fr 1fr}
+.rel .kick .lab{font-size:14px;padding:2px 8px}
+.rel{gap:6px}
+.rel h3{font-size:24px}
+.rel p{font-size:17px;-webkit-line-clamp:2}
+/* スマホ：タブ見出しを上の行に出して、5つ・4つを横いっぱいに */
+.mitabs,.mptabs{grid-template-columns:repeat(5,1fr);gap:4px}
+.mptabs{grid-template-columns:repeat(4,1fr)}
+.mitabs .itk,.mptabs .ptk{grid-column:1/-1;writing-mode:horizontal-tb;text-align:left;font-size:11px;color:#55607A;padding:0 2px}
+.mitabs .it{height:48px;padding:0 2px;overflow:hidden}
+.mitabs .it b{font-size:13px;white-space:nowrap;letter-spacing:-.03em}
+.mitabs .it small{font-size:9.5px;white-space:nowrap;letter-spacing:-.05em}
+</style></head>
+<body>
+<div id="root"></div>
+<script src="data.js?v=20261211-1750"></script><script src="common.js?v=20261211-1750"></script><script src="pwa.js?v=20261211-1750"></script>
+<script>
+(function(){
+  var S = APP.sel, W = WATCHLISTS[S.wl], P = PERIODS[S.p], LIST = APP.articles(), MODE = APP.mode;
+  var root = document.getElementById('root');
+  var ed = APP.edLab();
+  function idx(id){ for (var i=0;i<LIST.length;i++) if (LIST[i].id===id) return i; return -1; }
+  function src(a){ return '<span>出典：'+a.src+'</span>'; }
+  function n3(a){ return APP.url(PAGES.source,{id:a.id})+'#reason'; }
+  function kick(a){ return '<div class="kick">'+APP.kindLab(a)+APP.stateLab(a)+APP.pubLab(a)+'</div>'; }
+  function whyK(a){ return '<b class="k">なぜ注目するか'+(a.whyGuess?' <span class="lab l-guess">見立て</span>':'')+'</b>'; }
+  function selUrl(wl, p){ var o = { wl: wl, p: p }; if (S.sp) o.sp = '1'; if (!S.fx) o.fx = '0'; return PAGES.paper + '?' + new URLSearchParams(o).toString(); }
+  var noteTxt = '<b>収録用に選定・要約した記事</b>：実在企業の公表資料をもとに、見出しと要約を収録用に書き起こしました（出典の確認日：'+PAPER.checked+'）。紙面の日付は収録用、各記事の公表日は記事ごとに表示しています。';
+  /* 業界・期間の切り替え（公開用の朝刊から始めたときも選べる） */
+  /* 画面上部の業界タブ（3業界。選択中は塗りつぶし＋「表示中」） */
+  function indTabs(cls){
+    return '<nav class="'+cls+'" aria-label="ウォッチ候補を選ぶ"><span class="itk">'+(cls==='mitabs'?'候補':'ウォッチ候補')+'</span>'+Object.keys(WATCHLISTS).map(function(k){
+      var w = WATCHLISTS[k], on = k===S.wl;
+      return '<a class="it'+(on?' on':'')+'" data-sw="wl" data-wl="'+k+'" href="'+selUrl(k, S.p)+'"'+(on?' aria-current="page"':'')+'><b>'+(cls==='mitabs'?w.tab:w.name)+'</b><small>'+(cls==='mitabs'?w.short:w.company)+'</small></a>';}).join('')+'</nav>';
+  }
+  /* 画面上部の期間タブ（4つ）と集計の基準日時 */
+  function perTabs(cls){
+    return '<nav class="'+cls+'" aria-label="期間を選ぶ"><span class="ptk">'+(cls==='mptabs'?'期間（公表日時で絞り込み）':'期間')+'</span>'+Object.keys(PERIODS).map(function(k){
+      var on = k===S.p, n = APP.articles(S.wl,k).length;
+      return '<a class="pt'+(on?' on':'')+(n?'':' zero')+'" data-sw="p" data-p="'+k+'" href="'+selUrl(S.wl, k)+'"'+(on?' aria-current="page"':'')+'><b>'+(cls==='mptabs'?PERIODS[k].short:PERIODS[k].name)+'</b><small>'+n+'本</small></a>';}).join('')+'</nav>';
+  }
+  function baseLine(cls){ return '<div class="'+cls+'"><b>集計の基準日時</b> '+PAPER.baseJst+(cls==='mbasel'?'<span>'+P.name+'＝'+APP.sinceLabel(S.p)+'〜基準日時（公表日時で絞り込み）</span>':'')+'</div>'; }
+  function emptyMsg(){
+    var wider = APP.widerWithArticles(S.wl, S.p);
+    return '<div class="empty"><div class="eh">この期間に登録済みの記事はありません</div>'+
+      '<p>'+W.name+'（'+W.company+'）の登録記事は、'+P.name+'（'+APP.sinceLabel(S.p)+'〜基準日時）には公表されていません。'+(P.needTime?'<br>「直近24時間」は、公表の時刻まで確認できた記事だけを入れています。':'')+'<br>期間を広げるかどうかは、下のボタンで選んでください。</p>'+
+      (wider.length ? '<div class="widen">'+wider.map(function(k,i){return '<a class="btn big'+(i?' sub':'')+'" data-widen="'+k+'"'+(i?'':' id="toAlt"')+' href="'+selUrl(S.wl, k)+'">'+PERIODS[k].name+'に広げる（'+APP.articles(S.wl,k).length+'本）→</a>';}).join('')+'</div>' : '')+'</div>';
+  }
+
+  /* ---------- PC ---------- */
+  function pc(){
+    var m = LIST[0], rel = LIST.slice(1, 4);
+    var tabs = '<button data-go="">紙面</button>' + LIST.map(function(a,i){return '<button data-go="'+a.id+'">'+(i===0?'1 主記事':(i+1))+'</button>';}).join('');
+    var relHtml = rel.map(function(a){return '<div class="rel" data-open="'+a.id+'">'+kick(a)+'<h3>'+a.head+'</h3><p>'+a.lede+'</p><div class="s">'+src(a)+'<span class="go">読む ▶</span></div></div>';}).join('');
+    var alt3 = Object.keys(PERIODS).filter(function(k){ return APP.articles(S.wl,k).length > LIST.length; })[0];  // 本人が選ぶための案内（自動では広げない）
+    if (m && rel.length < 2) relHtml += '<div class="fewnote">この期間の関連記事は'+rel.length+'本です。'+(alt3?'<br>期間を<a href="'+selUrl(S.wl, alt3)+'"><b>「'+PERIODS[alt3].name+'」</b></a>にすると、記事が増えます。':'')+'</div>';
+    var body = m ?
+      '<div class="grid"><div class="left">'+
+       '<div class="main" data-open="'+m.id+'"><div class="vhead">'+(m.vhead||m.head)+'</div><div class="mbody">'+kick(m)+
+        '<div class="mh">'+m.head+'</div><div class="lede">'+m.lede+'</div><div class="bizl"><b>関係する事業</b>'+m.biz+'</div>'+
+        '<div class="why">'+whyK(m)+m.why+'</div>'+
+        '<div class="nxt"><b class="k">次に確かめること</b>'+m.next+'</div>'+
+        '<div class="srcrow">'+src(m)+'<span class="readbtn">この記事を読む ▶</span></div></div></div>'+
+       '<div class="rels" style="grid-template-columns:repeat('+Math.max(rel.length + (rel.length<2?1:0),1)+',1fr)">'+relHtml+'</div>'+
+      '</div>' : '<div class="grid"><div class="left">'+emptyMsg()+'</div>';
+    root.innerHTML =
+     '<div class="opbar"><div class="row1">'+indTabs('itabs')+'<span class="mock wlab">収録用ウォッチ候補</span><span class="mock">'+PAPER.label+'</span></div>'+
+     '<div class="row2">'+perTabs('ptabs')+baseLine('basel')+'<div class="tabs" id="tabs">'+tabs+'</div>'+
+     (m?'<button class="arw" data-step="-1" title="前の記事">◀</button><button class="arw" data-step="1" title="次の記事">▶</button>':'')+
+     '<button class="fxbtn" id="fx">送り：'+(S.fx?'オン':'オフ')+'</button></div></div>'+
+     '<div class="stage"><div class="sheet" id="sheet">'+
+      '<div class="folio"><span class="pg">1面</span><span>'+PAPER.title+'（収録用）</span><span>'+PAPER.issued+'</span><span class="r">2026年（令和8年）'+PAPER.edition+'</span></div>'+
+      body+'<div class="mast"><div class="title">'+PAPER.title+'</div>'+
+       '<div class="mdate"><b>'+PAPER.editionShort.split(' ')[0]+'</b><span>'+PAPER.editionShort.split(' ')[1]+'｜朝刊</span></div>'+
+       '<div class="mine"><div class="k">収録用ウォッチ候補</div><div class="v">'+W.name+'<br><span style="font-size:16px">'+W.stocks.join('・')+'</span></div>'+
+       '<div class="k">期間（公表日時で絞り込み）</div><div class="v">'+P.name+'<br><span style="font-size:15px;font-weight:600">'+APP.sinceLabel(S.p)+'〜<br>'+PAPER.baseShort+'</span></div>'+
+       '<div class="k">この朝刊の記事</div><div class="v">'+LIST.length+'本</div>'+
+       '<div class="k">候補との接点</div><div class="v tie">'+W.tieShort+'</div></div></div></div>'+
+     '</div><div class="reader" id="reader"></div></div>'+
+     '<div class="foot"><span>'+noteTxt+'</span><span id="pwaSlot" class="pwaslot"></span><span style="white-space:nowrap">売買の推奨ではありません</span></div>';
+  }
+  function srcBox(a, big){
+    return '<div class="srcbox"><span class="k">出典を開く（公式資料）</span><span class="sn">'+a.src+'</span>'+
+      '<span><b>公表日</b>　'+a.date.replace(/公表$/,'').trim()+'</span>'+
+      '<span><b>見るべき箇所</b>　'+a.loc+'</span>'+
+      '<a class="ext" href="'+a.openUrl+'" target="_blank" rel="noopener noreferrer">公式資料を開く（外部サイト）↗</a>'+
+      '<span class="chk">出典の確認日：'+PAPER.checked+'</span></div>';
+  }
+  function pcReader(a){
+    var i = idx(a.id);
+    return '<div class="rgrid"><div class="rmain">'+kick(a)+'<h1>'+a.head+'</h1>'+
+      '<div class="sec"><div class="k">何が起きたか</div><div class="v">'+a.lede+'</div></div>'+
+      '<div class="sec bz"><div class="k">どの事業に関係するか</div><div class="v">'+a.biz+'</div></div>'+
+      '<div class="sec why2"><div class="k">なぜ注目するか'+(a.whyGuess?' <span class="lab l-guess">見立て</span>':'')+'</div><div class="v">'+a.why+'</div></div>'+
+      '<div class="sec nx"><div class="k">次に確かめること</div><div class="v">'+a.next+'</div></div></div>'+
+      '<div class="rside">'+srcBox(a)+
+      '<a class="btn big" id="toN3" href="'+n3(a)+'">原文を確認 →<small>（資料名・ページ・確認済みの要約）</small></a>'+
+      '<button class="btn sub" data-go="">← 紙面に戻る</button>'+
+      '<div style="font-size:18px;color:#55607A;line-height:1.6">記事 '+(i+1)+' / '+LIST.length+'（◀ ▶ で切り替え）<br>'+ed+'</div></div></div>';
+  }
+
+  /* ---------- スマホ ---------- */
+  function mobile(){
+    var cards = LIST.map(function(a,i){
+      return '<div class="mcard'+(i===0?' main1':'')+'" data-open="'+a.id+'">'+kick(a)+'<h2>'+a.head+'</h2><p>'+a.lede+'</p>'+
+        (i===0?'<div class="why">'+whyK(a)+a.why+'</div>':'')+'<div class="tap">タップして読む ›</div></div>';}).join('');
+    if (!LIST.length) cards = emptyMsg();
+    var inner =
+      '<div class="mobile"><div id="mlist"><div class="mmast"><div class="t">'+PAPER.title+'</div><div class="d"><span>'+PAPER.edition+'</span>'+ed+'</div></div>'+
+      indTabs('mitabs')+perTabs('mptabs')+baseLine('mbasel')+'<div class="mchips"><b>'+W.name+'</b>（'+W.stocks.join('・')+'）｜<b>'+P.name+'</b>｜記事'+LIST.length+'本</div>'+
+      '<div class="mwlab"><span class="lab l-guess">収録用ウォッチ候補</span> '+W.tieShort+'</div>'+cards+
+      '<div class="mfoot">'+noteTxt+'売買の推奨ではありません。<div id="pwaSlotM" class="pwaslot"></div></div></div>'+
+      '<div class="mreader" id="mreader"></div></div>';
+    if (MODE === 'framed') {
+      root.innerHTML = '<div class="framecap">スマホ表示<br><span style="font-size:18px">（PCで見せる収録用の再現）</span></div>'+
+        '<div class="phone"><div class="pscr"><div class="psb"><span>7:01</span><span>●●● 100%</span></div><div class="pscroll" id="scroller">'+inner+'</div></div></div>';
+    } else root.innerHTML = '<div class="pscroll" id="scroller">'+inner+'</div>';
+  }
+  function mReader(a){
+    var i = idx(a.id);
+    return '<div class="mtop"><button data-go="">‹ 紙面に戻る</button><span>'+(i+1)+' / '+LIST.length+'</span></div>'+kick(a)+'<h1>'+a.head+'</h1>'+
+      '<div class="sec"><div class="k">何が起きたか</div><div class="v">'+a.lede+'</div></div>'+
+      '<div class="sec bz"><div class="k">どの事業に関係するか</div><div class="v">'+a.biz+'</div></div>'+
+      '<div class="sec why2"><div class="k">なぜ注目するか'+(a.whyGuess?' <span class="lab l-guess">見立て</span>':'')+'</div><div class="v">'+a.why+'</div></div>'+
+      '<div class="sec nx"><div class="k">次に確かめること</div><div class="v">'+a.next+'</div></div>'+
+      srcBox(a)+
+      '<a class="btn" id="toN3" href="'+n3(a)+'">原文を確認 →</a>'+
+      '<div class="mnav"><button data-step="-1">‹ 前の記事</button><button data-step="1">次の記事 ›</button></div>'+
+      '<div class="mfoot">'+PAPER.label+'（出典の確認日：'+PAPER.checked+'）。売買の推奨ではありません。</div>';
+  }
+  /* ---------- 表示の切り替え（ハッシュ #記事ID） ---------- */
+  var isMobile = MODE !== 'pc';
+  if (isMobile) mobile(); else pc();
+  var current = '';
+  /* 紙面送り：内容はすぐ切り替え、見た目だけ0.32秒動かす（待たせない）。演出オフなら何もしない */
+  function turn(el, animate){
+    el.classList.remove('turn');
+    if (!(animate && S.fx)) return;
+    void el.offsetWidth; el.classList.add('turn');
+  }
+  document.addEventListener('animationend', function(e){ e.target.classList.remove('turn'); });
+  function show(id, animate){
+    var a = id ? APP.article(id) : null;
+    if (a && idx(id) < 0) a = null;
+    current = a ? a.id : '';
+    if (isMobile) {
+      var list = document.getElementById('mlist'), r = document.getElementById('mreader');
+      if (a) { r.innerHTML = mReader(a); r.classList.add('show'); list.style.display = 'none'; }
+      else { r.classList.remove('show'); list.style.display = ''; }
+      var sc = document.getElementById('scroller'); if (sc) sc.scrollTop = 0; scrollTo(0,0);
+      turn(r, animate);
+    } else {
+      var rd = document.getElementById('reader');
+      if (a) { rd.innerHTML = pcReader(a); rd.classList.add('show'); } else rd.classList.remove('show');
+      var tgt = a ? rd : document.getElementById('sheet');
+      turn(tgt, animate);
+      [].forEach.call(document.querySelectorAll('#tabs button'), function(b){ b.classList.toggle('on', b.dataset.go === current); });
+    }
+  }
+  function go(id){ if (('#'+id) === location.hash || (!id && !location.hash)) { show(id, true); return; } location.hash = id; }
+  addEventListener('hashchange', function(){ show(location.hash.slice(1), true); });
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-open],[data-go],[data-step],#fx'); if (!t) return;
+    if (t.id === 'fx') { S.fx = !S.fx; t.textContent = '送り：' + (S.fx ? 'オン' : 'オフ'); return; }
+    if (t.hasAttribute('data-open')) return go(t.getAttribute('data-open'));
+    if (t.hasAttribute('data-go')) return go(t.getAttribute('data-go'));
+    if (!LIST.length) return;
+    var i = idx(current) + (+t.getAttribute('data-step'));
+    if (current === '') i = (+t.getAttribute('data-step')) > 0 ? 0 : LIST.length - 1;
+    i = (i + LIST.length) % LIST.length; go(LIST[i].id);
+  });
+  addEventListener('keydown', function(e){
+    if (isMobile || e.isComposing) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var b = document.querySelector('[data-step="'+(e.key==='ArrowRight'?1:-1)+'"]'); if (b) b.click(); }
+    if (e.key === 'Escape') go('');
+  });
+  show(location.hash.slice(1), false);
+})();
+</script>
+</body></html>
