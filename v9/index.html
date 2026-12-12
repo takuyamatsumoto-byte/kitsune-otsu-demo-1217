@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="きつね大津新聞"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" href="pwa/favicon-32.png" sizes="32x32"><link rel="icon" href="pwa/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="pwa/apple-touch-icon.png"><link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1320x2868.png"><link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1206x2622.png"><link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1290x2796.png"><link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1179x2556.png"><link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1260x2736.png"><link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1170x2532.png"><link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1284x2778.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1125x2436.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1242x2688.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="pwa/splash-828x1792.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="pwa/splash-750x1334.png"><link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1080x2340.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>きつね大津新聞</title>
+<link rel="stylesheet" href="common.css?v=20261212-1508">
+<style>
+/* ===== 共通 ===== */
+.kick{font-weight:700;color:var(--meta);letter-spacing:.02em}
+.kick .own{color:var(--navy)}
+.kick .rel{color:var(--gold2)}
+.kick .sep,.ameta .sep{color:var(--rule2);margin:0 .45em}
+.ameta{color:var(--meta)}
+.ameta b{color:var(--text);font-weight:700}
+.item{cursor:pointer}
+.item:hover .ih{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.sech{display:flex;align-items:baseline;gap:.6em;font-weight:700;color:var(--ink);border-top:2px solid var(--ink)}
+.sech small{font-weight:700;color:var(--meta)}
+.ctabs{display:flex;scrollbar-width:none}
+.ctabs::-webkit-scrollbar{display:none}
+.ct{position:relative;white-space:nowrap;font-weight:700;color:var(--meta)}
+.ct.on{color:var(--ink)}
+.ct.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gold)}
+.seg a,.seg button{font-weight:700;color:var(--meta);white-space:nowrap}
+.seg .on{color:var(--navy);box-shadow:inset 0 -2px 0 var(--navy)}
+.seg .zero{color:var(--dim)}
+.gl{color:var(--meta);font-size:.86em}
+.hgl{color:var(--meta)}
+.hgl b{color:var(--text)}
+.relbox{border-left:3px solid var(--gold);background:var(--goldbg)}
+.relbox dt{font-weight:700;color:var(--gold2)}
+.relbox dd{color:var(--ink)}
+.ownline{color:var(--navy);font-weight:700}
+details{border-top:1px solid var(--rule)}
+details summary{list-style:none;cursor:pointer;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋";color:var(--navy2);font-weight:700}
+details[open] summary::after{content:"−"}
+.dbody{color:var(--text)}
+.dbody ul{list-style:none}
+.dbody li{position:relative;padding-left:1em}
+.dbody li::before{content:"・";position:absolute;left:0;color:var(--meta)}
+.empty .eh{font-family:var(--min);font-weight:700;color:var(--ink)}
+.esub{color:var(--meta)}
+.eother a,.eother button{color:var(--navy2);font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-right:1em}
+.note{color:var(--meta)}
+/* 条件を変えるシート（スマホ） */
+.csheet{position:fixed;inset:0;z-index:120;display:none}
+.csheet.open{display:block}
+.csheet .scrim{position:absolute;inset:0;background:rgba(17,20,24,.38)}
+.spanel{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--navy);max-height:86%;overflow-y:auto;padding:6px 16px calc(18px + env(safe-area-inset-bottom))}
+.shead{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--rule);font-weight:700;font-size:16px;color:var(--ink)}
+.shead button{font-size:14px;font-weight:700;color:var(--navy2);padding:6px 4px}
+.spanel h4{font-size:12px;color:var(--meta);margin:14px 0 4px}
+.srow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:15px;width:100%;text-align:left}
+.srow b{color:var(--ink)}
+.srow .sc{font-size:12.5px;color:var(--meta);white-space:nowrap}
+.srow.on b{color:var(--navy)}
+.srow.on{box-shadow:inset 3px 0 0 var(--gold);padding-left:10px}
+.srow.zero b{color:var(--dim)}
+.snote{font-size:11.5px;color:var(--meta);line-height:1.6;margin-top:10px}
+.fade{animation:fd .28s ease-out}
+@keyframes fd{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== PC（1920×1080） ===== */
+.lay-pc .strip{height:40px;display:flex;align-items:center;gap:24px;padding:0 56px;font-size:15px;color:var(--meta);border-bottom:1px solid var(--rule)}
+.lay-pc .strip b{color:var(--ink)}
+.lay-pc .strip .r{margin-left:auto;display:flex;gap:22px;align-items:center}
+.lay-pc .strip .tag{font-weight:700;color:var(--gold2)}
+.lay-pc .mast{height:128px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;border-bottom:4px double var(--ink);margin:0 56px}
+.lay-pc .mast .brand{font-size:50px}
+.lay-pc .mast .brand img{height:1.6em}
+.lay-pc .mast .sec{font-size:16px;font-weight:700;color:var(--navy);letter-spacing:.3em}
+.lay-pc .nav{height:62px;display:flex;align-items:stretch;margin:0 56px;border-bottom:1px solid var(--rule)}
+.lay-pc .ctabs{gap:6px;align-items:stretch}
+.lay-pc .ct{display:flex;align-items:center;font-size:21px;padding:0 16px}
+.lay-pc .ct small{font-size:14px;color:var(--dim);margin-left:8px;font-weight:700}
+.lay-pc .navr{margin-left:auto;display:flex;align-items:center;gap:22px}
+.lay-pc .seg{display:flex;align-items:center;gap:4px;font-size:16px}
+.lay-pc .seg .k{font-size:13px;color:var(--dim);font-weight:700;margin-right:6px;white-space:nowrap}
+.lay-pc .seg a,.lay-pc .seg button{padding:6px 8px}
+.lay-pc .body{position:absolute;left:56px;right:56px;top:232px;bottom:44px;display:grid;grid-template-columns:1090px 1fr;column-gap:0}
+.lay-pc .colL{padding:22px 40px 0 0;border-right:1px solid var(--rule);overflow:hidden;display:flex;flex-direction:column}
+.lay-pc .colR{padding:22px 0 0 40px;overflow:hidden}
+.lay-pc .lead .kick{font-size:16px;margin-bottom:8px}
+.lay-pc .lead h2{font-family:var(--min);font-size:46px;line-height:1.32;color:var(--ink);font-weight:700;letter-spacing:.01em}
+.lay-pc .lead .row{display:grid;grid-template-columns:640px 1fr;gap:32px;margin-top:20px}
+.lay-pc .lead .fig{height:360px}
+.lay-pc .lead .ameta{font-size:16px;line-height:1.6}
+.lay-pc .lead .easy{font-size:20px;line-height:1.75;color:var(--text);margin-top:14px}
+.lay-pc .lead .relline{font-size:16px;line-height:1.6;margin-top:12px;padding:10px 14px}
+.lay-pc .lead .btn{margin-top:18px;font-size:20px}
+.lay-pc .bgrow{margin-top:18px;padding-bottom:8px}
+.lay-pc .bgrow .sech{font-size:17px;padding-top:10px;margin-bottom:6px}
+.lay-pc .bgrow .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.lay-pc .bgrow .item{padding:8px 0;border-bottom:1px solid var(--rule)}
+.lay-pc .bgrow .ih{font-size:18px;line-height:1.45;font-weight:700;color:var(--ink)}
+.lay-pc .bgrow .ameta{font-size:13.5px;margin-top:2px}
+.lay-pc .colR .sech{font-size:19px;padding-top:10px;margin-bottom:4px}
+.lay-pc .list .item{display:grid;grid-template-columns:1fr 176px;gap:20px;padding:15px 0;border-bottom:1px solid var(--rule)}
+.lay-pc .list .item .fig{height:132px}
+.lay-pc .list .kick{font-size:13.5px;margin-bottom:3px}
+.lay-pc .list .ih{font-size:21px;line-height:1.45;font-weight:700;color:var(--ink);font-family:var(--min)}
+.lay-pc .list .ameta{font-size:14px;margin-top:5px;line-height:1.5}
+.lay-pc .cbox{margin-top:auto;margin-bottom:18px;font-size:16px;color:var(--meta);line-height:1.7;border-top:2px solid var(--ink);padding-top:12px}
+.lay-pc .cbox .ck{display:block;font-size:14px;font-weight:700;color:var(--gold2);letter-spacing:.1em}
+.lay-pc .cbox .cv{display:block;font-family:var(--min);font-size:26px;font-weight:700;color:var(--ink);margin:2px 0 4px}
+.lay-pc .cbox b{color:var(--text)}
+.lay-pc .fewnote{font-size:16px;color:var(--meta);padding:14px 0}
+/* PC：記事詳細 */
+.lay-pc .reader{position:absolute;left:56px;right:56px;top:232px;bottom:44px;display:none;grid-template-columns:1090px 1fr;background:#fff}
+.lay-pc .reader.show{display:grid}
+.lay-pc .rmain{padding:18px 40px 0 0;border-right:1px solid var(--rule);overflow-y:auto}
+.lay-pc .rback{font-size:16px;font-weight:700;color:var(--navy2);display:inline-block;margin-bottom:10px}
+.lay-pc .rmain .kick{font-size:16px;margin-bottom:6px}
+.lay-pc .rmain h1{font-family:var(--min);font-size:42px;line-height:1.34;color:var(--ink)}
+.lay-pc .rmain .hgl{font-size:15px;margin-top:8px}
+.lay-pc .rmain .ameta{font-size:16px;margin:10px 0 0;line-height:1.7}
+.lay-pc .rrow{display:grid;grid-template-columns:560px 1fr;gap:30px;margin-top:16px}
+.lay-pc .rrow .fig{height:315px}
+.lay-pc .what{font-size:14px;font-weight:700;color:var(--meta)}
+.lay-pc .rmain .easy{font-size:20px;line-height:1.75;color:var(--ink);margin-top:2px}
+.lay-pc .relbox{margin-top:14px;padding:10px 14px;font-size:15.5px;line-height:1.6}
+.lay-pc .relbox dt{font-size:13px}
+.lay-pc .relbox dd+dt{margin-top:6px}
+.lay-pc .ownline{font-size:15.5px;margin-top:12px}
+.lay-pc .racts{margin-top:16px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.lay-pc .racts .btn{font-size:21px;padding:13px 26px}
+.lay-pc .racts .look{font-size:14.5px;color:var(--meta);line-height:1.6}
+.lay-pc .rside{padding:18px 0 0 40px;overflow-y:auto}
+.lay-pc details summary{font-size:18px;padding:12px 0}
+.lay-pc .dbody{font-size:16.5px;line-height:1.75;padding-bottom:12px}
+.lay-pc .rside .sech{font-size:17px;padding-top:10px;margin:14px 0 2px}
+.lay-pc .rside .item{padding:10px 0;border-bottom:1px solid var(--rule)}
+.lay-pc .rside .ih{font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lay-pc .rside .ameta{font-size:13.5px}
+.lay-pc .rside .kick{font-size:13px;margin-bottom:2px}
+.lay-pc .rnote{font-size:13px;margin-top:12px;line-height:1.6}
+.lay-pc .empty{padding:40px 0}
+.lay-pc .empty .eh{font-size:36px;line-height:1.4}
+.lay-pc .esub{font-size:18px;line-height:1.7;margin-top:10px}
+.lay-pc .empty .btn{margin-top:22px}
+.lay-pc .eother{font-size:17px;margin-top:16px}
+.lay-pc .mfoot,.lay-pc .mback{display:none}
+
+/* ===== スマホ ===== */
+.lay-m{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.lay-m .mast{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 6px}
+.lay-m .mast .brand{font-size:22px}
+.lay-m .mast .d{font-size:12px;color:var(--meta);font-weight:700;text-align:right;line-height:1.35}
+.lay-m .secl{display:flex;justify-content:space-between;align-items:baseline;padding:0 16px 6px;font-size:11.5px;color:var(--meta);border-bottom:3px double var(--ink);margin:0 16px;padding-left:0;padding-right:0}
+.lay-m .secl b{color:var(--navy);font-size:12.5px;letter-spacing:.12em}
+.lay-m .tabbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--rule)}
+.lay-m .ctabs{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 6px}
+.lay-m .ct{display:block;font-size:15.5px;padding:12px 11px 11px}
+.lay-m .ct small{display:none}
+.lay-m .cond{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;font-size:12.5px;color:var(--meta);border-bottom:1px solid var(--rule)}
+.lay-m .cond b{color:var(--text)}
+.lay-m .cond button{flex:none;font-size:12.5px;font-weight:700;color:var(--navy);border:1px solid var(--rule2);border-radius:3px;padding:5px 10px}
+.lay-m .main{padding:0 16px}
+.lay-m .lead{padding:14px 0 16px;border-bottom:1px solid var(--rule)}
+.lay-m .lead .fig{margin:12px -16px 0;width:calc(100% + 32px);aspect-ratio:16/9}
+.lay-m .lead .kick{font-size:12px;margin-bottom:4px}
+.lay-m .lead h2{font-family:var(--min);font-size:23px;line-height:1.42;color:var(--ink);font-weight:700}
+.lay-m .lead .ameta{font-size:12px;margin-top:8px;line-height:1.55}
+.lay-m .lead .easy{font-size:14.5px;line-height:1.7;margin-top:10px;color:var(--text)}
+.lay-m .lead .relline{display:none}
+.lay-m .lead .btn{display:none}
+.lay-m .lead .row{display:block}
+.lay-m .sech{font-size:15px;padding-top:10px;margin-top:18px}
+.lay-m .list .item,.lay-m .bglist .item{display:grid;grid-template-columns:1fr 104px;gap:12px;padding:13px 0;border-bottom:1px solid var(--rule);align-items:start}
+.lay-m .list .item .fig,.lay-m .bglist .item .fig{aspect-ratio:4/3}
+.lay-m .list .kick,.lay-m .bglist .kick{font-size:11px;margin-bottom:2px}
+.lay-m .list .ih,.lay-m .bglist .ih{font-size:15.5px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lay-m .list .ameta,.lay-m .bglist .ameta{font-size:11.5px;margin-top:4px;line-height:1.5}
+.lay-m .fewnote{font-size:13px;color:var(--meta);padding:10px 0}
+.lay-m .cbox{display:none}
+.pwabtn small{margin-left:.6em;color:var(--meta);font-weight:400}.pwabtn{color:var(--navy2);font-weight:700}
+.lay-m .mfoot{font-size:11px;color:var(--meta);line-height:1.7;padding:22px 16px 0}
+/* スマホ：記事詳細 */
+.lay-m .reader{display:none;padding:0 16px}
+.lay-m .reader.show{display:block}
+.lay-m .mback{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--rule);display:none;align-items:center;justify-content:space-between;padding:11px 16px;font-size:14px;font-weight:700;color:var(--navy2)}
+.lay-m.reading .mback{display:flex}
+.lay-m.reading .tabbar,.lay-m.reading .cond,.lay-m.reading .secl{display:none}
+.lay-m .mback small{color:var(--meta);font-weight:700;font-size:12px}
+.lay-m .rmain{padding-top:14px}
+.lay-m .rmain .kick{font-size:12px;margin-bottom:4px}
+.lay-m .rmain h1{font-family:var(--min);font-size:22px;line-height:1.45;color:var(--ink)}
+.lay-m .rmain .hgl{font-size:12.5px;margin-top:6px;line-height:1.6}
+.lay-m .rmain .ameta{font-size:12px;margin-top:8px;line-height:1.6}
+.lay-m .rmain .ameta span{display:block}
+.lay-m .rmain .ameta .sep{display:none}
+.lay-m .rrow .fig{margin:4px -16px 0;width:calc(100% + 32px);aspect-ratio:16/9}
+.lay-m .what{display:block;font-size:12px;font-weight:700;color:var(--meta);margin-top:14px}
+.lay-m .rmain .easy{font-size:16.5px;line-height:1.75;color:var(--ink);margin-top:2px}
+.lay-m .relbox{margin-top:12px;padding:10px 12px;font-size:13.5px;line-height:1.6}
+.lay-m .relbox dt{font-size:11.5px}
+.lay-m .relbox dd+dt{margin-top:4px}
+.lay-m .ownline{font-size:13px;margin-top:10px}
+.lay-m .racts{margin:16px 0 6px}
+.lay-m .racts .btn{width:100%;font-size:17px;padding:14px}
+.lay-m .racts .look{display:block;font-size:12px;color:var(--meta);line-height:1.6;margin-top:6px}
+.lay-m .rside{margin-top:10px}
+.lay-m details summary{font-size:15px;padding:13px 0}
+.lay-m .dbody{font-size:14px;line-height:1.75;padding-bottom:12px}
+.lay-m .rside .sech{font-size:14px;margin-top:20px}
+.lay-m .rside .item{padding:11px 0;border-bottom:1px solid var(--rule)}
+.lay-m .rside .ih{font-size:15px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lay-m .rside .ameta{font-size:11.5px}
+.lay-m .rside .kick{font-size:11px;margin-bottom:2px}
+.lay-m .rnote{font-size:11px;margin-top:10px;line-height:1.6}
+.lay-m .empty{padding:22px 0}
+.lay-m .empty .eh{font-size:20px;line-height:1.5}
+.lay-m .esub{font-size:13.5px;line-height:1.7;margin-top:6px}
+.lay-m .empty .btn{width:100%;margin-top:14px;font-size:16px}
+.lay-m .eother{font-size:13.5px;margin-top:14px;line-height:2}
+.lay-m .strip,.lay-m .nav .navr{display:none}
+/* PCでスマホ画面を見せるとき（通知の再現から開く） */
+html.m-framed body{background:#ECEBE6}
+.phone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:450px;height:960px;border-radius:56px;background:#15171A;padding:14px}
+.pscr{width:100%;height:100%;border-radius:44px;overflow:hidden;background:#fff;position:relative}
+.psb{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;font-size:15px;font-weight:700;color:var(--ink)}
+.pscroll{position:absolute;top:44px;left:0;right:0;bottom:0;overflow-y:auto}
+.pscroll .csheet{position:absolute}
+.framecap{position:absolute;left:60px;top:60px;font-size:20px;color:var(--meta);font-weight:700;line-height:1.6}
+</style></head>
+<body>
+<div id="root"></div>
+<script src="data.js?v=20261212-1508"></script><script src="common.js?v=20261212-1508"></script><script src="fig.js?v=20261212-1508"></script><script src="pwa.js?v=20261212-1508"></script>
+<script>
+(function(){
+  var S = APP.sel, MODE = APP.mode, MOB = MODE !== 'pc';
+  var root = document.getElementById('root'), W, P, K, LIST, current = '';
+  function selUrl(o){ var x = { wl: S.wl, p: S.p, k: S.k }; for (var k in (o||{})) x[k] = o[k]; if (S.sp) x.sp = '1'; if (!S.fx) x.fx = '0'; return PAGES.paper + '?' + new URLSearchParams(x).toString(); }
+  function idx(id){ for (var i=0;i<LIST.length;i++) if (LIST[i].id===id) return i; return -1; }
+  function srcS(a){ return a.srcShort || (a.issuer || a.company) + ' ' + a.doc.type.replace(/（.*?）/g, ''); }
+  function kick(a){
+    return '<p class="kick">' + (a.src2 === 'rel' ? '<span class="rel">関連ニュース</span><span class="sep">｜</span>発表：' + a.issuer
+                                                : '<span class="own">企業の発表</span><span class="sep">｜</span>' + a.company) + '</p>';
+  }
+  function pubL(a){ var d = new Date(APP.pubMs(a) + 9*36e5), t = (d.getUTCMonth()+1) + '月' + d.getUTCDate() + '日'; if (APP.hasTime(a)) t += ' ' + d.getUTCHours() + ':' + ('0'+d.getUTCMinutes()).slice(-2); return t + (/^(米国|台湾)時間/.test(a.date) ? '（' + a.date.match(/^(米国|台湾)時間/)[0] + '）' : ''); }
+  function meta(a){ return '<p class="ameta"><span>'+srcS(a)+'</span><span class="sep">｜</span><span>公表 '+pubL(a)+'</span></p>'; }
+  function fig(a, size){ return '<div class="fig">' + FIG(a, size) + '</div>'; }
+  function gloss(text, a, used){
+    (a.terms||[]).forEach(function(t){
+      if (used[t] || !GLOSSARY[t]) return; var i = text.indexOf(t); if (i < 0) return;
+      used[t] = 1; text = text.slice(0, i + t.length) + '<span class="gl">（' + GLOSSARY[t] + '）</span>' + text.slice(i + t.length);
+    });
+    return text;
+  }
+  function headGloss(a, used){
+    var t = (a.terms||[]).filter(function(t){ return GLOSSARY[t] && a.head.indexOf(t) >= 0 && !used[t]; })[0];
+    if (!t) return ''; used[t] = 1; return '<p class="hgl"><b>' + t + '</b>：' + GLOSSARY[t] + '</p>';
+  }
+  function relWhy(a){
+    if (a.src2 !== 'rel') return '<p class="ownline">' + a.company + '（' + a.code + '）自身の発表です</p>';
+    return '<dl class="relbox"><dt>発表した企業</dt><dd>' + a.issuer + '</dd>' +
+      '<dt>' + W.company + 'との関係' + (a.relGuess ? '<span class="guesslab">見立て</span>' : '') + '</dt><dd>' + a.relWhy + '</dd></dl>';
+  }
+
+  /* ---------- 紙面の部品 ---------- */
+  function top(){
+    var tabs = '<nav class="ctabs" aria-label="企業を切り替える">' + Object.keys(WATCHLISTS).map(function(k){
+      var w = WATCHLISTS[k], on = k === S.wl;
+      return '<a class="ct' + (on ? ' on' : '') + '" data-wl="' + k + '" href="' + selUrl({wl:k}) + '"' + (on ? ' aria-current="page"' : '') + '>' + (MOB ? w.short : w.company) + '</a>'; }).join('') + '</nav>';
+    var seg = function(lab, obj, key){ return '<div class="seg"><span class="k">' + lab + '</span>' + Object.keys(obj).map(function(k){
+        var o = {}; o[key] = k; var n = APP.articles(key==='wl'?k:S.wl, key==='p'?k:S.p, key==='k'?k:S.k).length, on = S[key] === k;
+        return '<a class="' + (on ? 'on' : '') + (n ? '' : ' zero') + '" data-' + key + '="' + k + '" href="' + selUrl(o) + '">' + (obj[k].short) + '</a>'; }).join('') + '</div>'; };
+    if (!MOB) return '<div class="strip"><span><b>2026年' + PAPER.edition + '</b></span><span>紙面の基準日時 ' + PAPER.baseShort + '</span>' +
+        '<span class="r"><span class="tag">収録用ウォッチ候補</span><span>企画上の選定（保有銘柄ではありません）</span></span></div>' +
+      '<header class="mast"><a class="brand" href="' + selUrl() + '"><img src="pwa/logo-mark.png" alt="">' + PAPER.title + '</a><span class="sec">' + PAPER.section + '</span></header>' +
+      '<div class="nav">' + tabs + '<div class="navr">' + seg('期間', PERIODS, 'p') + seg('ニュース', NEWSKINDS, 'k') + '</div></div>';
+    return '<header class="mast"><a class="brand" href="' + selUrl() + '"><img src="pwa/logo-mark.png" alt="">' + PAPER.title + '</a><span class="d">' + PAPER.editionM + '</span></header>' +
+      '<div class="secl"><b>' + PAPER.section + '</b><span>基準日時 ' + PAPER.baseShort + '</span></div>' +
+      '<div class="tabbar">' + tabs + '</div>' +
+      '<div class="cond"><span><b>' + P.name + '</b>・' + K.short + '　' + LIST.length + '本</span><button type="button" id="condBtn" aria-haspopup="dialog" aria-controls="csheet">条件を変える</button></div>' +
+      '<div class="mback"><a href="' + selUrl() + '" data-go="">← ' + W.company + 'のニュース</a><small>' + P.name + '</small></div>';
+  }
+  function item(a, thumb){
+    return '<article class="item" data-open="' + a.id + '"><div>' + kick(a) + '<h3 class="ih">' + a.head + '</h3>' + meta(a) + '</div>' + (thumb ? fig(a, 'thumb') : '') + '</article>';
+  }
+  function lead(m){
+    return '<article class="lead item" data-open="' + m.id + '">' + kick(m) + '<h2 class="ih">' + m.head + '</h2>' + (MOB ? meta(m) : '') +
+      '<div class="row">' + fig(m, 'main') + '<div>' + (MOB ? '' : meta(m)) + '<p class="easy">' + m.easy + '</p>' +
+      (m.src2 === 'rel' ? '<p class="relbox relline"><b>' + W.company + 'との関係</b>　' + m.relWhy + '</p>' : '') +
+      '<a class="btn" data-open="' + m.id + '" href="#' + m.id + '">記事を読む</a></div></div></article>';
+  }
+  function emptyMsg(){
+    var ks = Object.keys(PERIODS), wider = APP.widerWithArticles(S.wl, S.p, S.k), next = ks[ks.indexOf(S.p)+1];
+    var skipped = next && wider[0] && wider[0] !== next ? ks.slice(ks.indexOf(S.p)+1, ks.indexOf(wider[0])) : [];
+    var allN = S.k !== 'all' ? APP.articles(S.wl, S.p, 'all').length : 0;
+    var anyP = wider.length ? null : APP.periodWithArticles(S.wl, S.k);
+    return '<div class="empty"><h2 class="eh">' + W.company + 'の' + P.name + 'に、' + K.empty + 'はありません</h2>' +
+      '<p class="esub">' + APP.sinceLabel(S.p) + '〜' + PAPER.baseShort + 'に公表されたものを探しました。' + (P.needTime ? '直近24時間には、公表の時刻まで確認できた記事だけを入れています。' : '') + '</p>' +
+      (skipped.length ? '<p class="esub">' + skipped.map(function(k){return PERIODS[k].name;}).join('・') + 'にもありません。</p>' : '') +
+      (wider.length ? '<a class="btn" id="toAlt" data-p="' + wider[0] + '" href="' + selUrl({p:wider[0]}) + '">' + PERIODS[wider[0]].name + 'の記事を見る（' + APP.articles(S.wl, wider[0], S.k).length + '本）</a>' : '') +
+      (!wider.length && anyP ? '<a class="btn" id="toAlt" data-p="' + anyP + '" href="' + selUrl({p:anyP}) + '">' + PERIODS[anyP].name + 'の記事を見る（' + APP.articles(S.wl, anyP, S.k).length + '本）</a>' : '') +
+      '<p class="eother">' + wider.slice(1).map(function(k){ return '<a data-p="' + k + '" href="' + selUrl({p:k}) + '">' + PERIODS[k].name + '（' + APP.articles(S.wl, k, S.k).length + '本）</a>'; }).join('') +
+      (allN ? '<a data-k="all" href="' + selUrl({k:'all'}) + '">関連ニュースも含める（' + allN + '本）</a>' : '') +
+      (MOB ? '<button type="button" data-cond="1">条件を変える</button>' : '') + '</p></div>';
+  }
+  function paper(){
+    if (!LIST.length) return MOB ? '<div class="main">' + emptyMsg() + '</div>' : '<div class="body"><div class="colL">' + emptyMsg() + '</div><div class="colR">' + cbox() + '</div></div>';
+    var fresh = LIST.filter(function(a){ return !APP.isBackground(a); }), bg = LIST.filter(APP.isBackground);
+    var main = fresh[0] || LIST[0], others = (fresh.length ? fresh : LIST).filter(function(a){ return a !== main; });
+    if (!fresh.length) bg = [];
+    var otherH = '<h2 class="sech">' + (main.src2 === 'rel' || K.short === '企業の発表' ? '' : '') + 'ほかのニュース<small>' + others.length + '本</small></h2>' +
+      (others.length ? '<div class="list">' + others.map(function(a){ return item(a, true); }).join('') + '</div>' : '<p class="fewnote">この条件の直近のニュースは、この1本です。</p>');
+    var bgH = bg.length ? '<h2 class="sech">背景を知る記事<small>1カ月より前の発表</small></h2><div class="' + (MOB ? 'bglist' : 'grid') + '">' + bg.map(function(a){ return item(a, MOB); }).join('') + '</div>' : '';
+    if (MOB) return '<div class="main">' + lead(main) + otherH + bgH + '</div>';
+    return '<div class="body"><div class="colL">' + lead(main) + (bgH ? '<div class="bgrow">' + bgH + '</div>' : '') + cbox() + '</div><div class="colR">' + otherH + '</div></div>';
+  }
+  function cbox(){
+    return '<div class="cbox"><span class="ck">あなたが選んだ条件</span><span class="cv">' + W.company + '｜' + K.name + '｜' + P.name + '</span>' +
+      P.name + '＝' + APP.sinceLabel(S.p) + '〜' + PAPER.baseShort + 'に公表されたもの　選定の理由：' + W.tieShort + '<div class="pwaslot" style="margin-top:6px"></div></div>';
+  }
+  function sheet(){
+    return '<div class="csheet" id="csheet" aria-hidden="true"><div class="scrim" data-cclose="1"></div><div class="spanel" role="dialog" aria-label="条件を変える">' +
+      '<div class="shead"><span>条件を変える</span><button type="button" id="condClose">閉じる</button></div>' +
+      '<h4>対象期間（' + PAPER.baseShort + ' 基準・公表日時で絞り込み）</h4>' + Object.keys(PERIODS).map(function(k){
+        var on = k === S.p, n = APP.articles(S.wl, k, S.k).length;
+        return '<a class="srow' + (on ? ' on' : '') + (n ? '' : ' zero') + '" data-p="' + k + '" href="' + selUrl({p:k}) + '"><span><b>' + PERIODS[k].name + '</b>　' + APP.sinceLabel(k) + '〜</span><span class="sc">' + (on ? '表示中　' : '') + n + '本</span></a>'; }).join('') +
+      '<h4>見たいニュース</h4>' + Object.keys(NEWSKINDS).map(function(k){
+        var on = k === S.k, n = APP.articles(S.wl, S.p, k).length;
+        return '<a class="srow' + (on ? ' on' : '') + (n ? '' : ' zero') + '" data-k="' + k + '" href="' + selUrl({k:k}) + '"><span><b>' + NEWSKINDS[k].name + '</b></span><span class="sc">' + (on ? '表示中　' : '') + n + '本</span></a>'; }).join('') +
+      '<p class="snote">企業は紙面上部のタブで切り替えます。企業はすべて収録用ウォッチ候補（企画上の選定）で、出演者の保有銘柄ではありません。</p></div></div>';
+  }
+  /* ---------- 記事詳細 ---------- */
+  function reader(a){
+    var used = {}, i = idx(a.id), others = LIST.filter(function(x){ return x !== a; });
+    var dt = a.page ? 'PDFの' + a.page + '枚目' : 'Webページ';
+    var h = '<div class="rmain">' + (MOB ? '' : '<a class="rback" href="' + selUrl() + '" data-go="">← ' + W.company + 'のニュース（' + P.name + '）</a>') +
+      kick(a) + '<h1>' + a.head + '</h1>' + headGloss(a, used) +
+      '<p class="ameta"><span>出典：' + a.src + '</span><span class="sep">｜</span><span>公表 ' + APP.pubShort(a) + '</span><span class="sep">｜</span><span>紙面の基準日時 ' + PAPER.baseShort + '</span></p>' +
+      (function(){ var tx = '<span class="what">何が起きたか</span><p class="easy">' + gloss(a.easy, a, used) + '</p>' + relWhy(a) +
+        '<div class="racts"><a class="btn" id="toN3" href="' + APP.url(PAGES.source, {id:a.id}) + '">原文を確認</a><span class="look">見るところ：' + dt + '「' + a.find + '」</span></div>';
+        /* スマホは「何が起きたか → 原文を確認」を先に、図版はその下 */
+        return MOB ? '<div class="rrow">' + tx + fig(a, 'main') + '</div>' : '<div class="rrow">' + fig(a, 'main') + '<div>' + tx + '</div></div>'; })() + '</div>';
+    var rest = (a.terms||[]).filter(function(t){ return !used[t] && GLOSSARY[t]; });
+    var op = MOB ? '' : ' open';
+    h += '<div class="rside">' +
+      '<details' + op + '><summary>数字で見ると<span class="factlab" style="margin-right:auto;margin-left:10px">資料で確認</span></summary><div class="dbody"><p>' + a.lede + '</p>' + (a.biz ? '<p style="margin-top:6px"><b>関係する事業</b>　' + a.biz + '</p>' : '') + '</div></details>' +
+      '<details' + op + '><summary>見立て<span class="guesslab" style="margin-right:auto;margin-left:10px">編集部の整理・未確認</span></summary><div class="dbody"><p>' + a.why + '</p><ul style="margin-top:6px">' + a.guesses.map(function(g){ return '<li>' + g + '</li>'; }).join('') + '</ul></div></details>' +
+      '<details><summary>次に見るところ</summary><div class="dbody"><p>' + a.next + '</p></div></details>' +
+      (rest.length ? '<details><summary>言葉の説明</summary><div class="dbody"><ul>' + rest.map(function(t){ return '<li><b>' + t + '</b>：' + GLOSSARY[t] + '</li>'; }).join('') + '</ul></div></details>' : '') +
+      '<h2 class="sech">同じ条件のニュース<small>' + others.length + '本</small></h2>' + (others.length ? others.map(function(x){ return item(x, false); }).join('') : '<p class="fewnote">この条件のニュースは、この1本です。</p>') +
+      '<p class="rnote note">' + PAPER.label + '。数字と引用は公式資料で確認し、「見立て」は収録用の整理です。売買の推奨ではありません。</p></div>';
+    return h;
+  }
+
+  /* ---------- 組み立て ---------- */
+  function render(){
+    W = WATCHLISTS[S.wl]; P = PERIODS[S.p]; K = NEWSKINDS[S.k]; LIST = APP.articles();
+    var noteTxt = '<b>' + PAPER.label + '</b>　実在企業などの公表資料をもとに要約（出典の確認日 ' + PAPER.checked + '）。企業は収録用ウォッチ候補（企画上の選定）。売買の推奨ではありません。';
+    var body = top() + '<div id="sheet">' + paper() + '</div><section class="reader" id="reader"></section>' +
+      (MOB ? '<div class="mfoot">' + noteTxt + '<div class="pwaslot" style="margin-top:10px"></div></div>' + sheet() : '<div class="foot"><span>' + noteTxt + '</span></div>');
+    if (MODE === 'framed') {
+      root.innerHTML = '<div class="framecap">スマホ表示<br><span style="font-size:17px">（PCで見せる収録用の再現）</span></div>' +
+        '<div class="phone"><div class="pscr"><div class="psb"><span>7:01</span><span>100%</span></div><div class="pscroll lay-m" id="scroller">' + body + '</div></div></div>';
+    } else { root.className = MOB ? 'lay-m' : 'lay-pc'; root.innerHTML = body; }
+    if (window.PWA) PWA.render();
+    var on = document.querySelector('.ct.on'); if (on && MOB) { var bar = on.parentNode; bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2; }
+  }
+  function lay(){ return document.getElementById('scroller') || root; }
+  function toTop(){ var sc = document.getElementById('scroller'); if (sc) sc.scrollTop = 0; scrollTo(0, 0); }
+  function anim(el){ el.classList.remove('fade'); if (!S.fx) return; void el.offsetWidth; el.classList.add('fade'); }
+  document.addEventListener('animationend', function(e){ e.target.classList.remove('fade'); });
+  function show(id, animate){
+    var a = id ? APP.article(id) : null; if (a && idx(id) < 0) a = null;
+    current = a ? a.id : '';
+    var rd = document.getElementById('reader'), sh = document.getElementById('sheet');
+    if (a) { rd.innerHTML = reader(a); rd.classList.add('show'); sh.style.display = 'none'; }
+    else { rd.classList.remove('show'); rd.innerHTML = ''; sh.style.display = ''; }
+    lay().classList.toggle('reading', !!a);
+    if (MOB) toTop();
+    if (animate) anim(a ? rd : sh);
+  }
+  /* 条件の切り替え：ページを読み込み直さずに紙面を組み直し、URLも同じ条件に書き換える（別端末でも同じ紙面を再現できる） */
+  function setSel(o){
+    for (var k in o) S[k] = o[k];
+    history.replaceState(null, '', selUrl());
+    render(); show('', true); toTop();
+  }
+  function go(id){ if (('#'+id) === location.hash || (!id && !location.hash)) { show(id, true); return; } if (!id) { history.pushState(null, '', selUrl()); show('', true); return; } location.hash = id; }
+  addEventListener('hashchange', function(){ show(location.hash.slice(1), true); });
+  addEventListener('popstate', function(){ show(location.hash.slice(1), true); });
+  function openSheet(on){ var m = document.getElementById('csheet'); if (!m) return; m.classList.toggle('open', on); m.setAttribute('aria-hidden', on ? 'false' : 'true'); if (on) document.getElementById('condClose').focus(); }
+  document.addEventListener('click', function(e){
+    if (e.target.closest('#condBtn') || e.target.closest('[data-cond]')) return openSheet(true);
+    if (e.target.closest('#condClose') || e.target.closest('[data-cclose]')) return openSheet(false);
+    var c = e.target.closest('[data-wl],[data-p],[data-k]');
+    if (c) { e.preventDefault(); openSheet(false); var o = {}; ['wl','p','k'].forEach(function(k){ if (c.dataset[k]) o[k] = c.dataset[k]; }); return setSel(o); }
+    if (e.target.closest('a[href]:not([data-open]):not([data-go])')) return;   // 原文などの通常のリンクはそのまま
+    var t = e.target.closest('[data-open],[data-go]'); if (!t) return;
+    e.preventDefault();
+    if (t.hasAttribute('data-open')) return go(t.getAttribute('data-open'));
+    return go(t.getAttribute('data-go'));
+  });
+  addEventListener('keydown', function(e){
+    if (e.isComposing) return;
+    if (e.key === 'Escape') { var m = document.getElementById('csheet'); if (m && m.classList.contains('open')) return openSheet(false); if (current) go(''); }
+  });
+  render();
+  show(location.hash.slice(1), false);
+})();
+</script>
+</body></html>

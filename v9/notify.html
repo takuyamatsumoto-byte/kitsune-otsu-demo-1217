@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="きつね大津新聞"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" href="pwa/favicon-32.png" sizes="32x32"><link rel="icon" href="pwa/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="pwa/apple-touch-icon.png"><link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1320x2868.png"><link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1206x2622.png"><link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1290x2796.png"><link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1179x2556.png"><link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1260x2736.png"><link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1170x2532.png"><link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1284x2778.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1125x2436.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1242x2688.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="pwa/splash-828x1792.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="pwa/splash-750x1334.png"><link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1080x2340.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>通知の再現｜きつね大津新聞（収録用）</title>
+<link rel="stylesheet" href="common.css?v=20261212-1508">
+<style>
+html.m-pc body,html.m-framed body{background:#ECEBE6}
+.phone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:450px;height:960px;border-radius:64px;background:#15181E;padding:15px;box-shadow:0 20px 50px rgba(20,30,50,.3)}
+.lock{width:100%;height:100%;border-radius:50px;overflow:hidden;position:relative;color:#fff;
+ background:linear-gradient(170deg,#2F4E78 0%,#6E89B0 48%,#C7B79A 100%);padding:70px 18px 0;cursor:pointer}
+html.m-phone .phone{position:static;transform:none;width:100%;height:100vh;border-radius:0;padding:0;box-shadow:none}
+html.m-phone .lock{border-radius:0;height:100vh}
+.date{text-align:center;font-size:22px;font-weight:600;opacity:.95}
+.clock{text-align:center;font-size:112px;font-weight:300;line-height:1;margin:4px 0 30px;letter-spacing:-.02em}
+.push{display:block;background:rgba(255,255,255,.9);color:#1A2233;border-radius:24px;padding:14px 18px;transform:translateY(-30px);opacity:0;transition:transform .35s ease-out,opacity .35s;pointer-events:none}
+.push.show{transform:none;opacity:1;pointer-events:auto}
+.ap{display:flex;align-items:center;gap:8px;font-size:15px;color:#4A5468;font-weight:700}
+.ic{width:28px;height:28px;border-radius:7px;background:#fff;display:block;object-fit:contain}
+.ap span{margin-left:auto;font-weight:600}
+.tt{font-size:21px;font-weight:800;line-height:1.4;margin:8px 0 4px}
+.bd{font-size:17px;line-height:1.5;color:#3C4558}
+.bottom{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:13px;opacity:.8}
+.op{position:absolute;left:60px;top:60px;width:540px;background:#fff;border-radius:4px;border:1px solid var(--rule);padding:26px 28px;box-shadow:0 6px 20px rgba(20,30,50,.1);display:flex;flex-direction:column;gap:14px}
+.op h2{font-size:24px;color:var(--navy)}
+.op p{font-size:19px;line-height:1.6;color:#3C4558}
+.op .btn{font-size:22px}
+.op kbd{font-family:inherit;font-weight:800;border:1.5px solid #9AA8BD;border-radius:6px;padding:1px 8px;background:#F6F8FB}
+.warn{background:var(--goldbg);border:1px solid var(--gold);color:var(--gold2);border-radius:3px;padding:12px 14px;font-size:18px;font-weight:700;line-height:1.5}
+html.m-phone .op,html.m-phone .foot{display:none}
+</style></head>
+<body>
+<div class="op" id="op">
+ <h2>撮影担当用｜通知の再現</h2>
+ <div class="warn">これは通知の<b>再現画面</b>です。実際のスマホへの配信ではありません。</div>
+ <p>合図で <kbd>スペース</kbd>（または下のボタン）を押すと、ロック画面に通知が出ます。<kbd>R</kbd> で通知を消して最初の状態に戻します。</p>
+ <button class="btn" id="fire" type="button">通知を出す（スペース）</button>
+ <button class="btn sub" id="reset" type="button">通知を消す（R）</button>
+ <p>通知をクリックすると、スマホ表示の紙面が開きます（設定画面で作ったURLと同じ条件）。<br><span id="selinfo" style="font-size:17px;color:#55607A"></span></p>
+</div>
+<div class="phone"><div class="lock" id="lock">
+ <div class="date" id="date"></div>
+ <div class="clock">7:01</div>
+ <a class="push" id="push" href="#">
+  <div class="ap"><img class="ic" src="pwa/apple-touch-icon.png" alt=""><b id="app"></b><span>今</span></div>
+  <div class="tt" id="tt"></div>
+  <div class="bd" id="bd"></div>
+ </a>
+ <div class="bottom">収録用の再現画面</div>
+</div></div>
+<div class="foot"><span><b>収録用の再現</b>：通知は再現画面です（実際の配信ではありません）。記事は実在企業などの公表資料を収録用に選定・要約したものです。</span><span style="margin-left:auto">売買の推奨ではありません</span></div>
+<script src="data.js?v=20261212-1508"></script><script src="common.js?v=20261212-1508"></script>
+<script>
+(function(){
+  var S = APP.sel, n = APP.articles().length, push = document.getElementById('push');
+  document.getElementById('date').textContent = PAPER.editionShort;
+  document.getElementById('app').textContent = 'Bark';   // 実機（Bark）では送信元のアプリ名は「Bark」と表示されます
+  document.getElementById('tt').textContent = PAPER.notifyTitle;
+  document.getElementById('bd').textContent = WATCHLISTS[S.wl].company + '・' + PERIODS[S.p].name + 'のニュースが届きました';
+  document.getElementById('selinfo').textContent = '開く紙面：' + WATCHLISTS[S.wl].company + '｜' + NEWSKINDS[S.k].name + '｜' + PERIODS[S.p].name;
+  // スマホの通知から開く＝スマホ表示（PCでは枠付きのスマホ画面で見せる）
+  push.href = APP.url(PAGES.paper, { sp: '1' });
+  function fire(){ push.classList.add('show'); }
+  function reset(){ push.classList.remove('show'); }
+  document.getElementById('fire').addEventListener('click', fire);
+  document.getElementById('reset').addEventListener('click', reset);
+  // 実機のスマホで開いたときは、ロック画面をタップすると通知が出る
+  document.getElementById('lock').addEventListener('click', function(e){ if (!e.target.closest('#push')) fire(); });
+  addEventListener('keydown', function(e){
+    if (e.isComposing) return;
+    if (e.key === ' ' || e.code === 'Space') { e.preventDefault(); fire(); }
+    if (e.key === 'r' || e.key === 'R') reset();
+  });
+  addEventListener('pageshow', reset);
+})();
+</script>
+</body></html>
