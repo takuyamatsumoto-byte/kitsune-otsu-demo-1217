@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="きつね大津新聞"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" href="pwa/favicon-32.png" sizes="32x32"><link rel="icon" href="pwa/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="pwa/apple-touch-icon.png"><link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1320x2868.png"><link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1206x2622.png"><link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1290x2796.png"><link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1179x2556.png"><link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1260x2736.png"><link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1170x2532.png"><link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1284x2778.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1125x2436.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1242x2688.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="pwa/splash-828x1792.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="pwa/splash-750x1334.png"><link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1080x2340.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>点検メモ｜きつね大津新聞</title><link rel="stylesheet" href="common.css?v=20261212-1307"><style>
+.bar{display:flex;align-items:center;gap:24px;border-bottom:1px solid var(--rule)}
+.bar .title{line-height:1}
+.bar .crumb{color:var(--meta);font-weight:700}
+.bar .back{margin-left:auto;display:flex;gap:22px}
+.bar .back a{color:var(--acc2);font-weight:700}
+.art .k{display:block;color:var(--meta);font-weight:700}
+.art b{display:block;color:var(--head);font-weight:700}
+.art .m{display:block;color:var(--meta)}
+.q{display:flex;align-items:baseline;gap:14px;color:var(--head);font-weight:700}
+.q small{color:var(--meta);font-weight:700}
+.hint{color:var(--text)}
+.hint b{color:var(--meta);font-weight:700;margin-right:.8em}
+#memo{width:100%;resize:none;font-family:var(--sans);color:var(--head);background:var(--bg2);border:1px solid var(--rule2);border-radius:3px;outline:none;overflow-y:auto;line-height:1.6}
+#memo:focus{border-color:var(--acc)}
+#memo.saved{border-color:var(--acc);background:var(--goldbg)}
+.acts{display:flex;align-items:center;flex-wrap:wrap}
+#stamp{color:var(--acc2);font-weight:700;visibility:hidden}
+.scope{color:var(--meta)}
+.ctx{color:var(--meta)}
+.ctx b{color:var(--text)}
+.side .grp{border-top:1px solid var(--rule)}
+.side .grp:first-child{border-top:none}
+.side .k{display:block;color:var(--meta);font-weight:700}
+.side .v{color:var(--text)}
+.old{color:var(--dim)}
+#restart{display:block;width:100%;text-align:left;color:var(--head);font-weight:700;border:1px solid var(--rule2);border-radius:3px}
+#restart small{display:block;color:var(--meta);font-weight:400}
+details summary{color:var(--meta);font-weight:700;cursor:pointer}
+.ex div{border-top:1px solid var(--rule);color:var(--text)}
+.ex b{display:block;color:var(--meta)}
+/* PC */
+.lay-pc .bar{height:76px;padding:0 48px}
+.lay-pc .bar .title{font-size:32px}
+.lay-pc .bar .crumb{font-size:18px}
+.lay-pc .bar .back a{font-size:17px}
+.lay-pc .wrap{position:absolute;left:0;right:0;top:77px;bottom:44px;display:grid;grid-template-columns:1.35fr .65fr;padding:0 48px}
+.lay-pc .memo{padding:30px 56px 20px 0;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.lay-pc .art .k{font-size:14px}.lay-pc .art b{font-size:22px;line-height:1.45;margin:2px 0}.lay-pc .art .m{font-size:15px}
+.lay-pc .q{font-family:var(--min);font-size:44px;margin:26px 0 8px;line-height:1.3}
+.lay-pc .q small{font-family:var(--sans);font-size:16px}
+.lay-pc .hint{font-size:20px;line-height:1.6;margin-bottom:16px}
+.lay-pc #memo{font-size:34px;padding:18px 22px;min-height:270px}
+.lay-pc .acts{gap:14px;margin-top:16px}
+.lay-pc .acts .btn{font-size:21px;padding:12px 28px}
+.lay-pc #stamp{font-size:19px;margin-left:8px}
+.lay-pc .scope{font-size:15px;line-height:1.6;margin-top:12px}
+.lay-pc .ctx{font-size:15px;line-height:1.65;margin-top:auto;padding-top:16px;border-top:1px solid var(--rule)}
+.lay-pc .side{border-left:1px solid var(--rule);padding:30px 0 20px 40px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.lay-pc .side .grp{padding:16px 0}
+.lay-pc .side .grp:first-child{padding-top:0}
+.lay-pc .side .k{font-size:14px;margin-bottom:4px}
+.lay-pc .side .v{font-size:17px;line-height:1.6}
+.lay-pc .old{font-size:14px;line-height:1.6}
+.lay-pc #restart{font-size:22px;padding:14px 18px}
+.lay-pc #restart small{font-size:14px;margin-top:2px}
+.lay-pc details summary{font-size:15px}
+.lay-pc .ex{margin-top:8px}.lay-pc .ex div{font-size:16px;line-height:1.6;padding:8px 0}.lay-pc .ex b{font-size:13px}
+/* スマホ */
+.lay-m{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.lay-m .bar{padding:calc(12px + env(safe-area-inset-top)) 16px 12px;gap:10px;flex-wrap:wrap}
+.lay-m .bar .title{font-size:20px}
+.lay-m .bar .crumb{font-size:13px}
+.lay-m .bar .back{width:100%;margin-left:0;gap:18px}
+.lay-m .bar .back a{font-size:13.5px}
+.lay-m .wrap{padding:0 16px}
+.lay-m .memo{padding-top:16px}
+.lay-m .art .k{font-size:11.5px}.lay-m .art b{font-size:15.5px;line-height:1.5;margin:2px 0}.lay-m .art .m{font-size:11.5px;line-height:1.5}
+.lay-m .q{font-size:20px;margin:18px 0 6px;flex-wrap:wrap;gap:8px}
+.lay-m .q small{font-size:12px}
+.lay-m .hint{font-size:14px;line-height:1.6;margin-bottom:10px}
+.lay-m #memo{font-size:18px;padding:12px 14px;min-height:150px}
+.lay-m .q{scroll-margin-top:8px}
+.lay-m .acts{gap:10px;margin-top:12px}
+.lay-m .acts .btn{font-size:16px;padding:11px 18px;flex:1}
+.lay-m #stamp{font-size:13.5px;width:100%}
+.lay-m .scope{font-size:12px;line-height:1.6;margin-top:10px}
+.lay-m .ctx{font-size:12px;line-height:1.65;margin-top:16px;padding-top:12px;border-top:1px solid var(--rule)}
+.lay-m .side{margin-top:16px;border-top:1px solid var(--rule)}
+.lay-m .side .grp{padding:12px 0}
+.lay-m .side .k{font-size:11.5px}
+.lay-m .side .v{font-size:14px;line-height:1.6}
+.lay-m .old{font-size:11.5px;line-height:1.6}
+.lay-m #restart{font-size:17px;padding:12px 14px}
+.lay-m #restart small{font-size:12px}
+.lay-m details summary{font-size:13px}
+.lay-m .ex div{font-size:13.5px;line-height:1.6;padding:6px 0}.lay-m .ex b{font-size:11px}
+.lay-m .mfoot{font-size:11.5px;color:var(--meta);line-height:1.7;padding:16px 16px 0}
+.lay-m .foot{display:none}
+.lay-pc .mfoot{display:none}
+</style></head><body><div id="root2">
+<header class="bar"><a class="title brand" id="home2" href="index.html"><img src="pwa/logo-mark.png" alt="">きつね大津新聞</a><span class="crumb">メモ</span><nav class="back"><a id="back3" href="source.html">← 原文に戻る</a><a id="toPaper" href="index.html">← ニュース</a></nav></header>
+<div class="wrap">
+ <main class="memo">
+  <div class="art" id="art"></div>
+  <label class="q" for="memo"><span id="q">次の決算で何を見たいですか？</span><small>1〜2行で</small></label>
+  <p class="hint" id="hint"></p>
+  <textarea id="memo" lang="ja" autocomplete="off" spellcheck="false" rows="3"></textarea>
+  <div class="acts"><button class="btn" id="save" type="button">記録する</button><button class="btn sub" id="redo" type="button">書き直す</button><span id="stamp"></span></div>
+  <p class="scope">記録はこの画面の中だけです。ファイルやサーバーには保存されず、ほかの記事・候補に移ったり「撮り直す」を押したりすると消えます（記事ごとに空欄から始まります）。</p>
+  <p class="ctx" id="ctx"></p>
+ </main>
+ <aside class="side">
+  <div class="grp"><button id="restart" type="button">撮り直す<small>入力を消して、<span id="homeLabel">設定画面</span>から始める</small></button></div>
+  <div class="grp"><span class="k" id="fk">資料で確認できた事実</span><p class="v" id="facts"></p></div>
+  <div class="grp"><span class="k">まだ分からないこと（見立て）</span><p class="v" id="unknown"></p></div>
+  <div class="grp"><p class="old" id="old"></p></div>
+  <div class="grp"><details><summary>記入例を表示（撮影時は閉じておく）</summary>
+   <div class="ex">
+    <div><b>記入例｜メモ</b><span id="exMemo"></span></div>
+    <div><b>記入例｜大津さんの一言（収録用のたたき台）</b>「<span id="exLine"></span>」</div>
+   </div></details></div>
+ </aside>
+</div>
+<div class="foot"><span><b>収録用に選定・要約した記事</b>　実在企業の公表資料をもとに要約（出典の確認日 <span id="chkd"></span>）。売買の推奨ではありません。</span></div>
+<div class="mfoot"><b>収録用に選定・要約した記事</b>　売買の推奨ではありません。</div>
+</div>
+<script src="data.js?v=20261212-1307"></script><script src="common.js?v=20261212-1307"></script><script src="pwa.js?v=20261212-1307"></script>
+<script>document.getElementById('root2').className = APP.mode === 'phone' ? 'lay-m' : 'lay-pc';</script>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search), a = APP.article(q.get('id')) || APP.articles()[0] || ARTICLES.filter(function(x){return x.wl===APP.sel.wl;})[0];
+  if (a.wl !== APP.sel.wl) APP.sel.wl = a.wl;
+  var W = WATCHLISTS[APP.sel.wl];
+  document.getElementById('ctx').innerHTML = '<b>選んだ記事</b>　' + a.ctx + '<br><b>根拠にした原文</b>　' + a.src + '（' + APP.pubShort(a) + '公表）';
+  document.getElementById('hint').innerHTML = '<b>ヒント</b>' + a.hint;
+  document.getElementById('art').innerHTML = '<span class="k">この記事について書く</span><b>' + a.head + '</b><span class="m">出典：' + a.src + '｜公表 ' + APP.pubShort(a) + '</span>';
+  document.getElementById('memo').setAttribute('aria-describedby', 'hint');
+  document.getElementById('fk').textContent = '資料で確認できた事実';
+  document.getElementById('facts').textContent = a.facts.slice(0, 2).join('／');
+  document.getElementById('unknown').textContent = a.unknown;
+  document.getElementById('exMemo').textContent = a.exMemo;
+  document.getElementById('exLine').textContent = a.exLine;
+  document.getElementById('old').innerHTML = '収録用ウォッチ候補：' + W.company + '（' + W.code + '）｜' + NEWSKINDS[APP.sel.k].name + '｜' + PERIODS[APP.sel.p].name + '（紙面の基準日時 ' + PAPER.baseShort + '）' + (a.src2==='rel' ? '<br>発表した企業：' + a.issuer : '') + '<br>見るべき箇所：' + a.loc;
+  document.getElementById('chkd').textContent = PAPER.checked;
+  document.getElementById('homeLabel').textContent = PAGES.homeLabel;
+  document.getElementById('toPaper').href = APP.url(PAGES.paper);
+  document.getElementById('toPaper').textContent = '← ' + W.company + 'のニュース（' + PERIODS[APP.sel.p].name + '）';
+  document.getElementById('home2').href = APP.url(PAGES.paper);
+  document.getElementById('back3').href = APP.url(PAGES.source, {id: a.id}) + '#reason';
+})();
+</script>
+<script>
+(function(){
+  var ta = document.getElementById('memo'), stamp = document.getElementById('stamp');
+  function grow(){ ta.style.height = 'auto'; ta.style.height = Math.min(Math.max(ta.scrollHeight + 8, APP.mode === 'phone' ? 150 : 270), APP.mode === 'phone' ? 220 : 400) + 'px'; }
+  function clearAll(){ ta.value = ''; ta.readOnly = false; ta.classList.remove('saved'); stamp.style.visibility = 'hidden'; grow(); }
+  // キー操作には何も割り当てない（日本語変換中のEnterで保存・画面遷移が起きない）
+  ta.addEventListener('input', grow);
+  document.getElementById('save').addEventListener('click', function(){
+    if (!ta.value.trim()) { ta.focus(); return; }
+    var d = new Date(), hh = ('0'+d.getHours()).slice(-2), mm = ('0'+d.getMinutes()).slice(-2);
+    ta.readOnly = true; ta.classList.add('saved'); ta.blur();
+    stamp.textContent = 'この画面に記録しました（' + hh + ':' + mm + '）';
+    stamp.style.visibility = 'visible';
+  });
+  document.getElementById('redo').addEventListener('click', function(){ clearAll(); ta.focus(); });
+  // スマホでキーボードが開いても、問い・入力欄・「記録する」が見えるように、問いを画面の上端に合わせる
+  function fit(){ if (APP.mode !== 'phone' || document.activeElement !== ta) return; var q = document.querySelector('.q'); if (q) q.scrollIntoView({block:'start'}); }
+  ta.addEventListener('focus', function(){ setTimeout(fit, 250); });
+  if (window.visualViewport) visualViewport.addEventListener('resize', function(){ setTimeout(fit, 50); });
+  addEventListener('resize', function(){ setTimeout(fit, 50); });
+  document.getElementById('restart').addEventListener('click', function(){ clearAll(); location.href = APP.url(PAGES.home); });
+  // 撮り直しや「戻る」で再表示したときも、前の入力を残さない
+  window.addEventListener('pageshow', clearAll);
+})();
+</script>
+</body></html>

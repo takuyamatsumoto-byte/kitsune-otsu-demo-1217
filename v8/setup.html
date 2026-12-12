@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="きつね大津新聞"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" href="pwa/favicon-32.png" sizes="32x32"><link rel="icon" href="pwa/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="pwa/apple-touch-icon.png"><link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1320x2868.png"><link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1206x2622.png"><link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1290x2796.png"><link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1179x2556.png"><link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1260x2736.png"><link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1170x2532.png"><link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1284x2778.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1125x2436.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1242x2688.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="pwa/splash-828x1792.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="pwa/splash-750x1334.png"><link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1080x2340.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>条件を設定する｜きつね大津新聞</title>
+<link rel="stylesheet" href="common.css?v=20261212-1307">
+<style>
+/* PCの設定画面（1920×1080で設計し、画面に合わせて縮小）。紙面は表示しません。 */
+.top{height:96px;display:flex;align-items:center;gap:36px;padding:0 64px;border-bottom:1px solid var(--rule)}
+.top .brand{font-size:34px}
+.top .ttl{font-size:20px;font-weight:700;color:var(--meta);border-left:1px solid var(--rule2);padding-left:32px}
+.steps{margin-left:auto;display:flex;gap:28px;font-size:17px;color:var(--dim);font-weight:700}
+.steps span{display:flex;align-items:center;gap:8px}
+.steps i{font-style:normal;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--rule2);display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.steps .on{color:var(--navy)}
+.steps .on i{background:var(--navy);border-color:var(--navy);color:#fff}
+.wrap{position:absolute;left:0;right:0;top:97px;bottom:44px;display:grid;grid-template-columns:1fr 600px}
+.form{padding:40px 64px 0;display:flex;flex-direction:column;gap:30px}
+.lead{font-family:var(--min);font-size:40px;font-weight:700;color:var(--ink);line-height:1.35}
+.lead small{display:block;font-family:var(--sans);font-size:18px;color:var(--meta);font-weight:400;margin-top:8px}
+fieldset{border:none}
+legend{display:flex;align-items:baseline;gap:14px;font-size:23px;font-weight:700;color:var(--ink);margin-bottom:14px}
+legend b{font-family:var(--min);color:var(--gold2);font-size:26px}
+legend small{font-size:15px;color:var(--meta);font-weight:700}
+.opts{display:grid;gap:14px}
+.opts.co{grid-template-columns:repeat(5,1fr)}
+.opts.kd{grid-template-columns:repeat(3,1fr)}
+.opts.pd{grid-template-columns:repeat(4,1fr)}
+.opt{position:relative;text-align:left;border:1px solid var(--rule2);border-radius:3px;background:#fff;padding:16px 18px 14px;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--navy2)}
+.opt .n{display:block;font-size:24px;font-weight:700;color:var(--ink);line-height:1.3}
+.opt .d{display:block;font-size:15px;color:var(--meta);margin-top:6px;line-height:1.45}
+.opt .c{display:block;font-size:15px;font-weight:700;color:var(--navy2);margin-top:8px}
+.opt .c.zero{color:var(--dim)}
+.opt[aria-pressed="true"]{border:2px solid var(--navy);background:#F3F5F9;padding:15px 17px 13px}
+.opt[aria-pressed="true"]::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-2px;height:5px;background:var(--gold)}
+.opts.co .n{font-family:var(--min);font-size:22px;white-space:nowrap;letter-spacing:-.01em}
+.side{border-left:1px solid var(--rule);background:var(--bg2);padding:40px 52px 0;display:flex;flex-direction:column}
+.side h2{font-size:17px;color:var(--meta);font-weight:700;letter-spacing:.04em}
+.sum{margin:16px 0 0;border-top:2px solid var(--ink)}
+.sum div{display:grid;grid-template-columns:150px 1fr;padding:16px 0;border-bottom:1px solid var(--rule2);align-items:baseline}
+.sum dt{font-size:16px;color:var(--meta);font-weight:700}
+.sum dd{font-size:24px;font-weight:700;color:var(--ink);line-height:1.4}
+.sum dd small{display:block;font-size:15px;color:var(--meta);font-weight:400;margin-top:2px}
+.cnt{font-size:18px;color:var(--text);margin-top:18px;line-height:1.6}
+.cnt b{font-family:var(--min);font-size:30px;color:var(--ink)}
+.go{margin-top:26px;width:100%;font-size:28px;padding:22px}
+.go:disabled{background:var(--dim);border-color:var(--dim);cursor:default}
+.gonote{font-size:15px;color:var(--meta);margin-top:10px;line-height:1.6}
+/* 確定後：閲覧URL */
+.done{display:none;flex-direction:column}
+.side.fixed .pre{display:none}
+.side.fixed .done{display:flex}
+body.fixed .steps span:first-child{color:var(--dim)}body.fixed .steps span:first-child i{background:#fff;border-color:var(--rule2);color:var(--dim)}body.fixed .steps span:nth-child(2){color:var(--navy)}body.fixed .steps span:nth-child(2) i{background:var(--navy);border-color:var(--navy);color:#fff}
+.done .ok{font-family:var(--min);font-size:34px;font-weight:700;color:var(--ink);line-height:1.35;margin-top:14px}
+.done .ok small{display:block;font-family:var(--sans);font-size:17px;color:var(--meta);font-weight:400;margin-top:8px;line-height:1.6}
+.urlbox{margin-top:20px;background:#fff;border:1px solid var(--rule2);border-left:5px solid var(--gold);padding:16px 18px;font-family:ui-monospace,Menlo,monospace;font-size:17px;line-height:1.55;color:var(--ink);word-break:break-all;user-select:all}
+.urlacts{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.urlacts .btn{font-size:18px;padding:12px 18px}
+#copied{font-size:15px;color:var(--navy2);font-weight:700;margin-top:8px;min-height:24px}
+.handoff{margin-top:18px;font-size:16px;color:var(--text);line-height:1.7;border-top:1px solid var(--rule2);padding-top:14px}
+.handoff b{color:var(--ink)}
+.edit{margin-top:14px;font-size:17px;font-weight:700;color:var(--navy2);text-align:left;text-decoration:underline;text-underline-offset:3px}
+.wltag{font-size:13px;font-weight:700;color:var(--gold2);border:1px solid var(--gold);background:var(--goldbg);padding:1px 8px;border-radius:2px}
+.tie{font-size:14px;color:var(--meta);margin-top:-6px;line-height:1.5;min-height:21px}
+</style></head>
+<body>
+<header class="top"><span class="brand"><img src="pwa/logo-mark.png" alt="">きつね大津新聞</span><span class="ttl">あなた専用のニュースを設定する</span>
+ <div class="steps"><span class="on"><i>1</i>条件を選ぶ</span><span><i>2</i>スマホに届く</span><span><i>3</i>読む</span></div></header>
+<div class="wrap">
+ <main class="form">
+  <p class="lead">気になる企業と、読みたいニュースを選んでください<small>選んだ条件のニュースだけを集めた紙面が、スマホに届きます。</small></p>
+  <fieldset><legend><b>1</b>気になる企業 <span class="wltag">収録用ウォッチ候補</span></legend><div class="opts co" id="co"></div></fieldset>
+  <p class="tie" id="tie"></p>
+  <fieldset><legend><b>2</b>見たいニュース</legend><div class="opts kd" id="kd"></div></fieldset>
+  <fieldset><legend><b>3</b>対象期間 <small id="pdnote"></small></legend><div class="opts pd" id="pd"></div></fieldset>
+ </main>
+ <aside class="side" id="side">
+  <div class="pre">
+   <h2>この条件で読む</h2>
+   <dl class="sum" id="sum"></dl>
+   <p class="cnt" id="cnt"></p>
+   <button class="btn go" id="go" type="button">この条件で読む</button>
+   <p class="gonote">押すと、この条件の紙面を開くURLができます。</p>
+  </div>
+  <div class="done">
+   <h2>閲覧URLができました</h2>
+   <p class="ok" id="okTitle"></p>
+   <div class="urlbox" id="url"></div>
+   <div class="urlacts"><button class="btn" id="copy" type="button">URLをコピー</button><a class="btn sub" id="openPc" href="#" target="_blank" rel="noopener">この紙面をPCで確かめる</a></div>
+   <p id="copied"></p>
+   <p class="handoff">このURLを、撮影用iPhoneへの通知に使います。<br><b>通知は撮影スタッフが送ります</b>（この画面からは送信されません）。</p>
+   <button class="edit" id="edit" type="button">← 条件を選び直す</button>
+   <a class="edit" id="toN0" href="#" style="margin-top:8px">実機通知が使えないとき：この条件で通知の再現画面を開く</a>
+  </div>
+ </aside>
+</div>
+<div class="foot"><span><b>収録用ウォッチ候補</b>：企画上の選定です（大津さんの保有銘柄ではありません）。記事は実在企業などの公表資料を収録用に要約したものです。</span><span style="margin-left:auto">売買の推奨ではありません</span></div>
+<script src="data.js?v=20261212-1307"></script><script src="common.js?v=20261212-1307"></script>
+<script>
+(function(){
+  var s = { wl: APP.sel.wl, p: APP.sel.p, k: APP.sel.k }, side = document.getElementById('side');
+  function readerUrl(){
+    var u = new URL(PAGES.paper, location.href);
+    u.search = new URLSearchParams({ wl: s.wl, p: s.p, k: s.k }).toString();
+    return u.href;
+  }
+  function render(){
+    document.getElementById('co').innerHTML = Object.keys(WATCHLISTS).map(function(k){ var w = WATCHLISTS[k];
+      return '<button type="button" class="opt" data-wl="'+k+'" aria-pressed="'+(k===s.wl)+'"><span class="n">'+w.company+'</span><span class="d">'+w.name+'（'+w.code+'）</span></button>'; }).join('');
+    document.getElementById('tie').textContent = '選定の理由：' + WATCHLISTS[s.wl].tieShort;
+    document.getElementById('kd').innerHTML = Object.keys(NEWSKINDS).map(function(k){ var x = NEWSKINDS[k], n = APP.articles(s.wl, s.p, k).length;
+      return '<button type="button" class="opt" data-k="'+k+'" aria-pressed="'+(k===s.k)+'"><span class="n">'+x.name+'</span><span class="d">'+x.desc.replace('{co}', WATCHLISTS[s.wl].company)+'</span></button>'; }).join('');
+    document.getElementById('pd').innerHTML = Object.keys(PERIODS).map(function(k){ var x = PERIODS[k], n = APP.articles(s.wl, k, s.k).length;
+      return '<button type="button" class="opt" data-p="'+k+'" aria-pressed="'+(k===s.p)+'"><span class="n">'+x.name+'</span><span class="d">'+APP.sinceLabel(k)+'以降に公表</span><span class="c'+(n?'':' zero')+'">'+(n?'記事 '+n+'本':'記事なし')+'</span></button>'; }).join('');
+    document.getElementById('pdnote').textContent = '紙面の基準日時 ' + PAPER.baseShort + '・実際の公表日時で絞り込み';
+    var W = WATCHLISTS[s.wl], list = APP.articles(), n = APP.articles(s.wl, s.p, s.k).length;
+    document.getElementById('sum').innerHTML =
+      '<div><dt>気になる企業</dt><dd>'+W.company+'（'+W.code+'）<small>'+W.name+'</small></dd></div>'+
+      '<div><dt>見たいニュース</dt><dd>'+NEWSKINDS[s.k].name+'</dd></div>'+
+      '<div><dt>対象期間</dt><dd>'+PERIODS[s.p].name+'<small>'+APP.sinceLabel(s.p)+' 〜 '+PAPER.baseShort+'</small></dd></div>';
+    var alt = n ? null : APP.periodWithArticles(s.wl, s.k);
+    document.getElementById('cnt').innerHTML = n ? 'この条件のニュース <b>'+n+'</b> 本' :
+      'この条件に当てはまる記事はありません。' + (alt ? '<br><button type="button" class="tlink" data-p="'+alt+'">'+PERIODS[alt].name+'にする（記事 '+APP.articles(s.wl, alt, s.k).length+'本）</button>' : '');
+    document.getElementById('go').disabled = !n;
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-wl],[data-k],[data-p]'); if (!b || side.classList.contains('fixed')) return;
+    if (b.dataset.wl) s.wl = b.dataset.wl; if (b.dataset.k) s.k = b.dataset.k; if (b.dataset.p) s.p = b.dataset.p;
+    history.replaceState(null, '', '?' + new URLSearchParams(s).toString());
+    render();
+  });
+  document.getElementById('go').addEventListener('click', function(){
+    var u = readerUrl(), W = WATCHLISTS[s.wl];
+    document.getElementById('url').textContent = u;
+    document.getElementById('openPc').href = u;
+    document.getElementById('toN0').href = PAGES.notify + '?' + new URLSearchParams({ wl: s.wl, p: s.p, k: s.k }).toString();
+    document.getElementById('okTitle').innerHTML = W.company + '・' + NEWSKINDS[s.k].short + '・' + PERIODS[s.p].name + '<small>この条件のニュースだけを集めた紙面のURLです。</small>';
+    document.getElementById('copied').textContent = '';
+    side.classList.add('fixed'); document.body.classList.add('fixed');
+    document.querySelectorAll('.form .opt').forEach(function(o){ o.disabled = true; });
+  });
+  document.getElementById('edit').addEventListener('click', function(){ side.classList.remove('fixed'); document.body.classList.remove('fixed'); document.querySelectorAll('.form .opt').forEach(function(o){ o.disabled = false; }); });
+  document.getElementById('copy').addEventListener('click', function(){
+    var t = document.getElementById('url').textContent, out = document.getElementById('copied');
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ out.textContent = 'コピーしました。送信担当に渡してください。'; },
+      function(){ out.textContent = 'コピーできませんでした。URLを選択してコピーしてください。'; });
+  });
+  render();
+})();
+</script>
+</body></html>
